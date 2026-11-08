@@ -1,5 +1,14 @@
 # 腾讯云部署记录
 
+## 当前正式版本（2026-11-08）
+
+- 应用 commit：`83680868b41064fda567a12523ac5fb998d8d7a0`，由 GitHub 已提交源码经仓库发布脚本部署。
+- 当前发布目录：`/opt/fanren/releases/83680868b41064fda567a12523ac5fb998d8d7a0`；构建目录使用同一 SHA。
+- 发布时间：2026-11-08 18:16（北京时间）；`https://fanrenxx.top/version.json` 已确认。
+- GitHub CI、服务器构建、正式站三种宽度的音频与五年存档验收通过；21 个音频在线 SHA256 与仓库一致，服务 active、NRestarts=0。
+- 旧发布目录 `/opt/fanren/releases/20261107-2340` 保留；发布回执和边界见 `DEVELOPMENT_LOG.md`、`verification/audio-2026-11-08.json`。
+- 下文未另注明的初始目录、包哈希及首次验收数据属于首次部署历史，不代表当前应用版本。
+
 ## 入口与运行方式
 
 - 游戏：https://fanrenxx.top/game
@@ -55,6 +64,6 @@ systemctl list-timers --all | grep certbot
 certbot renew --dry-run
 ```
 
-后续发布应在新的构建目录完成依赖安装和生产构建，将 standalone、public、.next/static 放入新的发布目录，通过检查后再切换 current 并重启 fanren。切换前记录 current 原目标并保留旧发布目录，以便失败时回切。当前是首次部署，没有更早的服务器发布版本。
+后续发布使用 `deploy/publish.sh`，在新的构建目录完成依赖安装和生产构建，将 standalone、public、.next/static 放入新的发布目录，通过检查后再切换 current 并重启 fanren。脚本记录 current 原目标并保留旧发布目录，健康检查失败时回切；历史版本保留在 `/opt/fanren/releases/`。
 
 游戏存档保存在浏览器 localStorage。旧 Vercel 地址与新域名的存储彼此隔离，不会自动迁移；服务器部署不会删除旧地址存档。SSH 私钥只保存在用户电脑，不写入本文档或仓库。

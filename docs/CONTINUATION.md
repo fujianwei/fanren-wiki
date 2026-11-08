@@ -7,6 +7,7 @@
 - 仓库：`https://github.com/fujianwei/fanren-wiki`
 - 主分支：`main`
 - 正式游戏：`https://fanrenxx.top/game`；旧 Vercel 地址保留，存档不互通。
+- 最近应用发布：`83680868b41064fda567a12523ac5fb998d8d7a0`（2026-11-08），全场景声音已上线，正式站手机/电脑验收及 GitHub CI 通过。后续纯文档提交不改变此应用版本。
 - 技术栈：Next.js 16、React 19、TypeScript、Tailwind CSS 4
 - 腾讯云使用仓库 `deploy/publish.sh` 按应用 commit 发布；GitHub `main` 上的 CI 验证不等于腾讯云部署。以正式站 `/version.json` 和开发日志的发布回执为准。
 - 新增音频设计见 [AUDIO_DESIGN.md](AUDIO_DESIGN.md)：6 首配乐、15 个音效、166 条逐场景映射；素材与许可证全部随仓库保存。当前验证/发布状态见开发记录，勿根据聊天记忆推断。

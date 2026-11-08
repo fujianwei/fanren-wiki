@@ -1,0 +1,168 @@
+{
+  "applicationCommit": "83680868b41064fda567a12523ac5fb998d8d7a0",
+  "deployedAt": "2026-11-08T10:16:25Z",
+  "site": "https://fanrenxx.top",
+  "githubCI": "https://github.com/fujianwei/fanren-wiki/actions/runs/42470638476",
+  "githubCIConclusion": "success",
+  "browserChecks": [
+    {
+      "width": 320,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "reducedMotion": false
+    },
+    {
+      "width": 1440,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "reducedMotion": false
+    }
+  ],
+  "browserErrors": [],
+  "onlineAudioHashes": [
+    {
+      "file": "select.wav",
+      "sha256": "c4b4417822c3146dc2f40d9f0f49026b367aace5b0df31e6cebd0394b96ca9c7",
+      "passed": true
+    },
+    {
+      "file": "confirm.wav",
+      "sha256": "c7819743f318fcc407a20f44fb1d9fb7947f5e0b0234ed5d14032e2621890570",
+      "passed": true
+    },
+    {
+      "file": "page.wav",
+      "sha256": "0da9ad3ff05516fdcc9b52d8c24c123d069645124b5dc055de71ecd1f2ce1d29",
+      "passed": true
+    },
+    {
+      "file": "transition.wav",
+      "sha256": "b4b5b918f11645f829b4269835ba264969468fcb56807ce853a7aee727e20c43",
+      "passed": true
+    },
+    {
+      "file": "good.wav",
+      "sha256": "cbeae2f72884a2c9ad43545cb4406de0b56d9e7ddc6078f1c6b62ad2834e03a5",
+      "passed": true
+    },
+    {
+      "file": "beast.wav",
+      "sha256": "9daf00962a53be76d5d5c73ede3b5f2a1e8a75566d8962889fd8a5d763b57209",
+      "passed": true
+    },
+    {
+      "file": "hit.wav",
+      "sha256": "3ac342d9f61593c21c92ff1dc644a20a6f9799f3d8f7b1d0bd462cf60236836e",
+      "passed": true
+    },
+    {
+      "file": "sword.wav",
+      "sha256": "b4b2c8cf6a962385a548d42b58775c47a54a82124e6501c4ce29b075ec21e962",
+      "passed": true
+    },
+    {
+      "file": "swing.wav",
+      "sha256": "d02006d1f51e11be7de90e9f6cd061814923e9fe1dadd713a2a665cac152b4c4",
+      "passed": true
+    },
+    {
+      "file": "magic.wav",
+      "sha256": "7964998a967d97c0053f3e1ecf2c3c77c88daf97b732b9f9ea780137f8caecee",
+      "passed": true
+    },
+    {
+      "file": "breakthrough.wav",
+      "sha256": "c88eedf3464505a997bc2af1a46f35ceec4424e7fe95109c3647debde7bed50a",
+      "passed": true
+    },
+    {
+      "file": "fail.wav",
+      "sha256": "b9af6be43cb43045e36332a818df2021e9f48a5d3ce69e0b1f287034052af422",
+      "passed": true
+    },
+    {
+      "file": "trade.wav",
+      "sha256": "26edf0505d38cee09a34f4c6cd7e6ec449fb30b2c3d8d2567010a63f23f4a460",
+      "passed": true
+    },
+    {
+      "file": "heal.wav",
+      "sha256": "90e9146cdfa827947ce3385cb7c7f412294341fda63bf94d0e1c778176d6b240",
+      "passed": true
+    },
+    {
+      "file": "danger.wav",
+      "sha256": "626a13a60656090272b3b6de2037612e5d38b09f4b88f54af31c8604eab89978",
+      "passed": true
+    },
+    {
+      "file": "peace.mp3",
+      "sha256": "841539652cf78bc6326cac34dbe0abb99e031fa6da86031193159892a4c95c5a",
+      "passed": true
+    },
+    {
+      "file": "beast-battle.mp3",
+      "sha256": "8779291215b9a8ba11bb7fee5dd976b3bd6c8b8cfc17524685c1f20501a0a1b4",
+      "passed": true
+    },
+    {
+      "file": "rival-battle.mp3",
+      "sha256": "e93b1bcaf20d88e90fbb865f30044b195efece923b9d7ebad0eeec7eccdac4bc",
+      "passed": true
+    },
+    {
+      "file": "wander.mp3",
+      "sha256": "1a09a9cf0db94c5f845f9e52d054eff5d31f7b79820c1c6cc9cac63a25e6a127",
+      "passed": true
+    },
+    {
+      "file": "mystery.mp3",
+      "sha256": "a333ec49fb71775be0b1772aa95c0d28d9f529eb87c5150c01f09f3bf3227ce8",
+      "passed": true
+    },
+    {
+      "file": "farewell.mp3",
+      "sha256": "f85d2d914edd6c157438f4475599c6789715f04fb130fa28b03546bf4f750ab0",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Headless Chrome viewport emulation, not physical phone testing.",
+    "Visibility is tested by simulated browser signal.",
+    "No claim of subjective listening quality.",
+    "Some local Node/curl TLS connections reset; browser HTTPS checks succeeded without disabling certificate validation."
+  ]
+}

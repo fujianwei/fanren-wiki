@@ -2,6 +2,18 @@
 
 每次提交必须同时修改本文；记录验证事实，不把计划、推送与部署混为一谈。应用发布后追加回执，写明运行的应用 commit。纯文档回执 commit 可以晚于线上应用 commit。
 
+## 2026-11-08 — 正式发布回执
+
+- 应用 commit：`83680868b41064fda567a12523ac5fb998d8d7a0`，已推送 GitHub `origin/main`。
+- GitHub 自动检查成功：[Project checks #42470638476](https://github.com/fujianwei/fanren-wiki/actions/runs/42470638476)，覆盖逐提交开发记录、82 项测试、ESLint 和生产构建。
+- 通过仓库 `deploy/publish.sh` 上传已提交源码；服务器 Linux 构建通过，2026-11-08 18:16（北京时间）切换至 `/opt/fanren/releases/83680868b41064fda567a12523ac5fb998d8d7a0`。原版本 `/opt/fanren/releases/20261107-2340` 保留供回滚。
+- 正式入口：<https://fanrenxx.top/game>；`/version.json` 返回上述应用 commit。`fanren`、`nginx` 均 active，检查时应用 NRestarts=0；服务器部署日志已写入版本与旧目录。
+- 正式域名后台 Chrome 验收 320、390、1440 宽全部通过，涵盖静音访问、显式开启、音量记忆、隐藏信号暂停/恢复、场景切换、兽战/斗法及回合音效、五年只推进一次与刷新存档。页面错误和音频 HTTP 错误为零。
+- 通过正式 HTTPS 在浏览器逐一读取 21 个音频并计算 SHA256，与仓库 manifest 全部一致；统计回执见 [音频验收记录](verification/audio-2026-11-08.json)。
+- 本机 Node/curl 的部分直连 TLS 请求曾连接重置；Chrome 直连页面和全部音频核验成功，未关闭 HTTPS 证书校验。自动化模拟尺寸仍不等于真实手机和所有运营商线路覆盖，主观音色需实机试听。
+- 本次回执只更新文档，不重建已验收的应用；线上应用 SHA 与之后的文档提交 SHA 不同属于预期。音乐默认静音，用户点击“开启声音”后播放。
+- 继续开发从 `CONTINUATION.md`、`REMOTE_DEVELOPMENT.md` 和本日志进入；后续每个提交仍须同步开发记录。
+
 ## 2026-11-08 — 全场景声音、觉醒过场与远程交接
 
 ### 问题与结果
