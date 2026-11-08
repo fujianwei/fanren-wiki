@@ -1,7 +1,8 @@
 "use client";
 
 import { GameProvider } from "@/components/game/GameProvider";
+import { GameAudioPanel, GameAudioProvider } from "@/components/game/GameAudio";
 
 export default function GameLayout({ children }: { children: React.ReactNode }) {
-  return <GameProvider><div className="game-ui">{children}</div></GameProvider>;
+  return <GameProvider><GameAudioProvider><div className="game-ui"><GameAudioPanel/>{children}</div></GameAudioProvider></GameProvider>;
 }

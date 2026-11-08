@@ -1,0 +1,832 @@
+{
+  "/game/scenes/ending/ascend.webp": {
+    "mood": "wander",
+    "cue": "breakthrough",
+    "label": "ascend"
+  },
+  "/game/scenes/ending/ascend_fail.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "ascend_fail"
+  },
+  "/game/scenes/ending/death_battle.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "death_battle"
+  },
+  "/game/scenes/ending/death_break.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "death_break"
+  },
+  "/game/scenes/ending/death_heart.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "death_heart"
+  },
+  "/game/scenes/ending/natural.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "natural"
+  },
+  "/game/scenes/events/hs_001.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "天道试炼"
+  },
+  "/game/scenes/events/hs_002.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "飞升在即的感悟"
+  },
+  "/game/scenes/events/hs_003.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "天魔入侵"
+  },
+  "/game/scenes/events/hs_004.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "飞升古道探索"
+  },
+  "/game/scenes/events/hs_005.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "后辈求道"
+  },
+  "/game/scenes/events/hs_006.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "旧怨清算"
+  },
+  "/game/scenes/events/hs_007.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "人界最后的守护"
+  },
+  "/game/scenes/events/hs_008.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "道心动摇"
+  },
+  "/game/scenes/events/hs_009.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "最后的积累"
+  },
+  "/game/scenes/events/hs_010.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "昔日同门的拜访"
+  },
+  "/game/scenes/events/hs_011.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "天道惩戒"
+  },
+  "/game/scenes/events/hs_012.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "灵界的召唤"
+  },
+  "/game/scenes/events/hs_013.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "无辜者的最后守护"
+  },
+  "/game/scenes/events/hs_014.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "修仙路的终极叩问"
+  },
+  "/game/scenes/events/hs_015.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "最后的坊市之行"
+  },
+  "/game/scenes/events/jd_001.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "弱小修士求援"
+  },
+  "/game/scenes/events/jd_002.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "被救者的馈赠"
+  },
+  "/game/scenes/events/jd_003.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "强敌突袭"
+  },
+  "/game/scenes/events/jd_004.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "古修遗迹探索"
+  },
+  "/game/scenes/events/jd_005.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "心魔初现"
+  },
+  "/game/scenes/events/jd_006.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "修仙界大会"
+  },
+  "/game/scenes/events/jd_007.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "魔修诱惑"
+  },
+  "/game/scenes/events/jd_008.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "无辜者求助"
+  },
+  "/game/scenes/events/jd_009.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "炼丹失败"
+  },
+  "/game/scenes/events/jd_010.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "拍卖会"
+  },
+  "/game/scenes/events/jd_011.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "旧友背叛"
+  },
+  "/game/scenes/events/jd_012.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "灵脉争夺"
+  },
+  "/game/scenes/events/jd_013.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "天材地宝现世"
+  },
+  "/game/scenes/events/jd_014.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "渡劫失败的前辈"
+  },
+  "/game/scenes/events/jd_015.webp": {
+    "mood": "beast",
+    "cue": "beast",
+    "label": "坊市散活：讨伐妖兽"
+  },
+  "/game/scenes/events/life_black_market.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "黑市禁书"
+  },
+  "/game/scenes/events/life_disciple.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "雪夜叩门"
+  },
+  "/game/scenes/events/life_family_letter.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "故乡来信"
+  },
+  "/game/scenes/events/life_friend_wedding.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "旧友来信"
+  },
+  "/game/scenes/events/life_furnace_crack.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "丹炉生纹"
+  },
+  "/game/scenes/events/life_heart_demon.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "夜半心魔"
+  },
+  "/game/scenes/events/life_lonely_rain.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "独行夜雨"
+  },
+  "/game/scenes/events/life_master_question.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "师尊问心"
+  },
+  "/game/scenes/events/life_old_teacher.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "旧师传召"
+  },
+  "/game/scenes/events/life_old_wound.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "旧伤入骨"
+  },
+  "/game/scenes/events/life_peer_request.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "同门求助"
+  },
+  "/game/scenes/events/life_quiet_years.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "山中无大事"
+  },
+  "/game/scenes/events/life_rival_challenge.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "旧怨堵门"
+  },
+  "/game/scenes/events/life_sea_map.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "潮汐海图"
+  },
+  "/game/scenes/events/life_sea_return.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "乱星海·归来"
+  },
+  "/game/scenes/events/life_sea_storm.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "乱星海·黑潮"
+  },
+  "/game/scenes/events/life_sea_voyage.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "乱星海·起航"
+  },
+  "/game/scenes/events/life_secret_realm.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "秘境名额"
+  },
+  "/game/scenes/events/life_sect_call.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "山门征召"
+  },
+  "/game/scenes/events/life_village_famine.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "山下荒年"
+  },
+  "/game/scenes/events/lq_001.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "山中偶遇受伤散修"
+  },
+  "/game/scenes/events/lq_002.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "宗门任务：采集灵草"
+  },
+  "/game/scenes/events/lq_002b.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "坊市散活：护送商队"
+  },
+  "/game/scenes/events/lq_003.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "昔日恩情回报"
+  },
+  "/game/scenes/events/lq_004.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "山洞里发现前人遗留"
+  },
+  "/game/scenes/events/lq_005.webp": {
+    "mood": "beast",
+    "cue": "beast",
+    "label": "野外遭遇妖兽袭击"
+  },
+  "/game/scenes/events/lq_006.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "坊市遭遇骗局"
+  },
+  "/game/scenes/events/lq_007.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "拜访坊市老药师"
+  },
+  "/game/scenes/events/lq_008.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "修炼走火入魔"
+  },
+  "/game/scenes/events/lq_009.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "天降灵雨"
+  },
+  "/game/scenes/events/lq_010.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "同门师兄借钱"
+  },
+  "/game/scenes/events/lq_011.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "师兄归还灵石"
+  },
+  "/game/scenes/events/lq_012.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "遭遇劫道散修"
+  },
+  "/game/scenes/events/lq_013.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "深山探宝"
+  },
+  "/game/scenes/events/lq_014.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "宗门惩处"
+  },
+  "/game/scenes/events/lq_015.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "偶遇前辈指点"
+  },
+  "/game/scenes/events/yy_001.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "垂死的化神前辈"
+  },
+  "/game/scenes/events/yy_002.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "心愿了结"
+  },
+  "/game/scenes/events/yy_003.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "化神修士的刁难"
+  },
+  "/game/scenes/events/yy_004.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "秘境探索"
+  },
+  "/game/scenes/events/yy_005.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "渡人成仙"
+  },
+  "/game/scenes/events/yy_006.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "寿命告急"
+  },
+  "/game/scenes/events/yy_007.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "魔道势力威胁"
+  },
+  "/game/scenes/events/yy_008.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "天道感悟"
+  },
+  "/game/scenes/events/yy_009.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "同阶修士挑战"
+  },
+  "/game/scenes/events/yy_010.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "昔日仇人的最后一搏"
+  },
+  "/game/scenes/events/yy_011.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "修炼资源枯竭"
+  },
+  "/game/scenes/events/yy_012.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "拍卖稀世珍宝"
+  },
+  "/game/scenes/events/yy_013.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "弟子遭难"
+  },
+  "/game/scenes/events/yy_014.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "天外陨石"
+  },
+  "/game/scenes/events/yy_015.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "坊市散活：护送稀世丹药"
+  },
+  "/game/scenes/events/zj_001.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "落难的结丹修士"
+  },
+  "/game/scenes/events/zj_002.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "结丹前辈的回报"
+  },
+  "/game/scenes/events/zj_003.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "仇家上门"
+  },
+  "/game/scenes/events/zj_004.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "灵脉采集"
+  },
+  "/game/scenes/events/zj_005.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "修炼瓶颈"
+  },
+  "/game/scenes/events/zj_006.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "坊市奇遇"
+  },
+  "/game/scenes/events/zj_007.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "遭遇天劫前兆"
+  },
+  "/game/scenes/events/zj_008.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "同门反目"
+  },
+  "/game/scenes/events/zj_009.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "废弃矿洞探索"
+  },
+  "/game/scenes/events/zj_010.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "灵兽幼崽"
+  },
+  "/game/scenes/events/zj_011.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "灵兽报恩"
+  },
+  "/game/scenes/events/zj_012.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "黑市交易"
+  },
+  "/game/scenes/events/zj_013.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "修炼资源被盗"
+  },
+  "/game/scenes/events/zj_014.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "丹药副作用发作"
+  },
+  "/game/scenes/events/zj_015.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "坊市散活：护送商队"
+  },
+  "/game/scenes/fate/ancient_artifact-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "沉睡古器"
+  },
+  "/game/scenes/fate/ancient_artifact-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "器灵索价"
+  },
+  "/game/scenes/fate/ancient_artifact-3.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "人器一体"
+  },
+  "/game/scenes/fate/ancient_tomb-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "裂缝里的旧图"
+  },
+  "/game/scenes/fate/ancient_tomb-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "同道入墓"
+  },
+  "/game/scenes/fate/ancient_tomb-3.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "墓主最后一线神念"
+  },
+  "/game/scenes/fate/array_legacy-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "山腹残阵"
+  },
+  "/game/scenes/fate/array_legacy-2.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "护山大阵"
+  },
+  "/game/scenes/fate/array_legacy-3.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "阵心即人心"
+  },
+  "/game/scenes/fate/ascension_choice-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "天门初现"
+  },
+  "/game/scenes/fate/ascension_choice-2.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "旧人拦路"
+  },
+  "/game/scenes/fate/ascension_choice-3.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "飞升或留下"
+  },
+  "/game/scenes/fate/beast_bond-1.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "兽夹中的幼崽"
+  },
+  "/game/scenes/fate/beast_bond-2.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "山野旧识"
+  },
+  "/game/scenes/fate/beast_bond-3.webp": {
+    "mood": "beast",
+    "cue": "beast",
+    "label": "兽潮同命"
+  },
+  "/game/scenes/fate/border_war-1.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "征召令"
+  },
+  "/game/scenes/fate/border_war-2.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "城破之前"
+  },
+  "/game/scenes/fate/border_war-3.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "守土或独生"
+  },
+  "/game/scenes/fate/demonic_bargain-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "无字黑册"
+  },
+  "/game/scenes/fate/demonic_bargain-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "反噬之夜"
+  },
+  "/game/scenes/fate/demonic_bargain-3.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "一念成魔"
+  },
+  "/game/scenes/fate/false_accusation-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "一纸传唤"
+  },
+  "/game/scenes/fate/false_accusation-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "旧案重审"
+  },
+  "/game/scenes/fate/false_accusation-3.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "清白值几条命"
+  },
+  "/game/scenes/fate/lost_soul-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "会说话的旧器"
+  },
+  "/game/scenes/fate/lost_soul-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "不属于你的记忆"
+  },
+  "/game/scenes/fate/lost_soul-3.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "谁在借你的手"
+  },
+  "/game/scenes/fate/master_secret-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "禁地残卷"
+  },
+  "/game/scenes/fate/master_secret-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "师尊的旧名"
+  },
+  "/game/scenes/fate/master_secret-3.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "欺师还是救师"
+  },
+  "/game/scenes/fate/merchant_ledger-1.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "商队急单"
+  },
+  "/game/scenes/fate/merchant_ledger-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "一本旧账"
+  },
+  "/game/scenes/fate/merchant_ledger-3.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "坊市尽头"
+  },
+  "/game/scenes/fate/mortal_kin-1.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "家书"
+  },
+  "/game/scenes/fate/mortal_kin-2.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "白事"
+  },
+  "/game/scenes/fate/mortal_kin-3.webp": {
+    "mood": "farewell",
+    "cue": "page",
+    "label": "仙凡一别"
+  },
+  "/game/scenes/fate/pill_toxin-1.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "炉边捷径"
+  },
+  "/game/scenes/fate/pill_toxin-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "药毒入骨"
+  },
+  "/game/scenes/fate/pill_toxin-3.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "医人还是医己"
+  },
+  "/game/scenes/fate/rival_brother-1.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "试炼抽签"
+  },
+  "/game/scenes/fate/rival_brother-2.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "旧怨重逢"
+  },
+  "/game/scenes/fate/rival_brother-3.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "胜负之外"
+  },
+  "/game/scenes/fate/sect_purge-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "分派名单"
+  },
+  "/game/scenes/fate/sect_purge-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "两封密信"
+  },
+  "/game/scenes/fate/sect_purge-3.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "山门换主"
+  },
+  "/game/scenes/fate/spirit_vein-1.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "无主灵脉"
+  },
+  "/game/scenes/fate/spirit_vein-2.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "宗门索地"
+  },
+  "/game/scenes/fate/spirit_vein-3.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "灵脉之下"
+  },
+  "/game/scenes/fate/sword_grave-1.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "无名旧剑"
+  },
+  "/game/scenes/fate/sword_grave-2.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "剑冢试锋"
+  },
+  "/game/scenes/fate/sword_grave-3.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "剑心归处"
+  },
+  "/game/scenes/fate/wanderer_debt-1.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "山道上的血"
+  },
+  "/game/scenes/fate/wanderer_debt-2.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "旧人携礼而来"
+  },
+  "/game/scenes/fate/wanderer_debt-3.webp": {
+    "mood": "rival",
+    "cue": "sword",
+    "label": "一命如何两清"
+  },
+  "/game/scenes/focus/bond.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "bond"
+  },
+  "/game/scenes/focus/craft.webp": {
+    "mood": "peace",
+    "cue": "magic",
+    "label": "craft"
+  },
+  "/game/scenes/focus/cultivate.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "cultivate"
+  },
+  "/game/scenes/focus/heal.webp": {
+    "mood": "peace",
+    "cue": "heal",
+    "label": "heal"
+  },
+  "/game/scenes/focus/roam.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "roam"
+  },
+  "/game/scenes/focus/sect.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "sect"
+  },
+  "/game/scenes/opening/freedom.webp": {
+    "mood": "wander",
+    "cue": "transition",
+    "label": "freedom"
+  },
+  "/game/scenes/opening/guard.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "guard"
+  },
+  "/game/scenes/opening/longevity.webp": {
+    "mood": "peace",
+    "cue": "good",
+    "label": "longevity"
+  },
+  "/game/scenes/opening/revenge.webp": {
+    "mood": "mystery",
+    "cue": "magic",
+    "label": "revenge"
+  }
+}

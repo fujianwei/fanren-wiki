@@ -2,6 +2,10 @@
 
 一个以“命格、阶段重心与长期因果”为核心的修仙人生模拟器。
 
+正式游戏：[fanrenxx.top/game](https://fanrenxx.top/game)。开发/发布历史见 [开发记录](docs/DEVELOPMENT_LOG.md)，换电脑或远程协作请先读 [远程开发说明](docs/REMOTE_DEVELOPMENT.md)。每次提交同步更新记录。
+
+场景声音：6 首 CC0 配乐、15 个音效，覆盖 166 个场景，支持音乐/音效独立开关。详见 [声音设计](docs/AUDIO_DESIGN.md) 与 [素材鸣谢](public/audio/CREDITS.md)。
+
 ## 核心体验
 
 - 抽灵根，得一句待验证的命格谶语。

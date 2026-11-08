@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import GameDialog from "./GameDialog";
 import { useGame } from "./GameProvider";
+import { useSceneAudio } from "./GameAudio";
 import { ITEMS } from "@/lib/game/items";
 import { shuffle } from "@/lib/game/random";
 import type { ItemConfig, ItemId } from "@/types/game";
@@ -16,6 +17,7 @@ interface Props {
 const ULTRA_RARE_ITEMS = new Set(["butian_dan", "jiuqu_dan", "tiangang_zhen", "xuming_dan"]);
 
 export default function MarketModal({ onClose }: Props) {
+  useSceneAudio("market", { mood: "peace", cue: "trade" }, 20);
   const { state, dispatch } = useGame();
   const { lingshi, inventory } = state;
 
@@ -135,6 +137,7 @@ export default function MarketModal({ onClose }: Props) {
                   </div>
                   <button
                     onClick={() => handleBuy(item)}
+                    data-audio-cue="trade"
                     disabled={!canBuy}
                     className="ml-3 px-3 py-1 rounded-full text-sm whitespace-nowrap flex-shrink-0"
                     style={{
@@ -174,6 +177,7 @@ export default function MarketModal({ onClose }: Props) {
                 </div>
                 <button
                   onClick={() => handleSell(item)}
+                  data-audio-cue="trade"
                   className="ml-3 px-3 py-1 rounded-full text-sm"
                   style={{
                     backgroundColor: "#1a2820",

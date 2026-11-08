@@ -5,6 +5,7 @@ import type { GameEvent, EventOption } from "@/types/game";
 import { getActionArt, getSceneForEvent } from "@/lib/game/scene-art";
 import { useGame } from "./GameProvider";
 import PixelScene from "./PixelScene";
+import { cueForAction } from "@/lib/game/audio-config";
 
 interface Props {
   event: GameEvent;
@@ -92,6 +93,7 @@ export default function EventCard({ event, onChoose }: Props) {
             return (
               <button
                 key={`${option.text}-${index}`}
+                data-audio-cue={cueForAction(action.id)}
                 onClick={() => affordable && onChoose(option, index)}
                 disabled={!affordable}
                 className="group relative flex min-h-[92px] items-center gap-3 overflow-hidden rounded-2xl px-3.5 py-3 text-left transition-all enabled:hover:-translate-y-0.5 md:px-4 md:py-4"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { AudioToggle, useSceneAudio } from "./GameAudio";
 
 let openDialogs = 0;
 let previousOverflow = "";
@@ -14,6 +15,8 @@ export default function GameDialog({ children, label, onClose, wide = false, dra
   drawer?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Reading/inventory panels are calm; combat and market override this lower priority.
+  useSceneAudio(`dialog:${label}`, { mood: "peace", cue: "page" }, 15);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -59,6 +62,7 @@ export default function GameDialog({ children, label, onClose, wide = false, dra
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
       }}
     >
+      <div className="game-dialog-audio"><AudioToggle/></div>
       {children}
     </dialog>
   );

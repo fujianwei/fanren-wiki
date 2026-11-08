@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import SpiritAwakening from "./SpiritAwakening";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/components/game/GameProvider";
@@ -36,134 +37,20 @@ function getRootStyle(fortune: number) {
   };
   if (fortune >= 51) return {
     label: "三灵根", desc: "资质中等，勤能补拙",
-    borderColor: "rgba(74,222,154,0.4)", textColor: "rgba(74,222,154,0.55)",
+    borderColor: "rgba(74,222,154,0.4)", textColor: "#9fe6c6",
     glowColor: "rgba(74,222,154,0.12)",
   };
   return {
     label: "伪灵根", desc: "资质平平，唯有坚韧",
-    borderColor: "rgba(74,222,154,0.2)", textColor: "rgba(74,222,154,0.3)",
+    borderColor: "rgba(74,222,154,0.2)", textColor: "#a8ceba",
     glowColor: "transparent",
   };
-}
-
-function BlueFlame() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const W = canvas.width = 260;
-    const H = canvas.height = 150;
-    const CX = W / 2;
-    const BASE_Y = H - 30;
-
-    interface Particle {
-      x: number; y: number;
-      vx: number; vy: number;
-      life: number; maxLife: number;
-      r: number;
-      type: "flame" | "spark";
-    }
-
-    const particles: Particle[] = [];
-
-    function spawn() {
-      for (let i = 0; i < 2; i++) {
-        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.0;
-        const speed = Math.random() * 0.5 + 0.25;
-        const maxLife = Math.random() * 30 + 50;
-        particles.push({
-          x: CX + (Math.random() - 0.5) * 30,
-          y: BASE_Y,
-          vx: Math.cos(angle) * speed * 0.5,
-          vy: Math.sin(angle) * speed,
-          life: maxLife, maxLife,
-          r: Math.random() * 4 + 3,
-          type: "flame",
-        });
-      }
-      if (Math.random() < 0.15) {
-        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.8;
-        const speed = Math.random() * 1.2 + 0.8;
-        particles.push({
-          x: CX + (Math.random() - 0.5) * 16,
-          y: BASE_Y - 25 - Math.random() * 15,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.3,
-          life: Math.random() * 18 + 8, maxLife: 26,
-          r: Math.random() * 1.5 + 0.5,
-          type: "spark",
-        });
-      }
-    }
-
-    function draw() {
-      ctx!.clearRect(0, 0, W, H);
-      spawn();
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        const progress = p.life / p.maxLife;
-        p.x += p.vx + Math.sin(p.life * 0.18) * 0.3;
-        p.y += p.vy;
-        p.vy -= 0.018;
-        if (p.life > p.maxLife * 0.5) { p.r *= 1.018; } else { p.r *= 0.972; }
-        p.life--;
-        if (p.life <= 0 || p.r < 0.3) { particles.splice(i, 1); continue; }
-        if (p.type === "flame") {
-          const alpha = progress * 0.85;
-          const color = progress > 0.7
-            ? `rgba(220,240,255,${alpha})`
-            : progress > 0.4
-            ? `rgba(96,165,250,${alpha})`
-            : `rgba(59,90,220,${alpha * 0.7})`;
-          const grad = ctx!.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
-          grad.addColorStop(0, color);
-          grad.addColorStop(0.5, color.replace(/[\d.]+\)$/, `${alpha * 0.5})`));
-          grad.addColorStop(1, "rgba(30,60,180,0)");
-          ctx!.beginPath();
-          ctx!.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
-          ctx!.fillStyle = grad;
-          ctx!.fill();
-        } else {
-          const alpha = progress * 0.9;
-          ctx!.beginPath();
-          ctx!.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx!.fillStyle = `rgba(186,230,253,${alpha})`;
-          ctx!.fill();
-          ctx!.beginPath();
-          ctx!.moveTo(p.x, p.y);
-          ctx!.lineTo(p.x - p.vx * 3, p.y - p.vy * 3);
-          ctx!.strokeStyle = `rgba(147,197,253,${alpha * 0.4})`;
-          ctx!.lineWidth = p.r * 0.8;
-          ctx!.stroke();
-        }
-      }
-      const baseGrad = ctx!.createRadialGradient(CX, BASE_Y, 0, CX, BASE_Y, 60);
-      baseGrad.addColorStop(0, "rgba(96,165,250,0.28)");
-      baseGrad.addColorStop(0.5, "rgba(59,130,246,0.10)");
-      baseGrad.addColorStop(1, "rgba(30,60,180,0)");
-      ctx!.beginPath();
-      ctx!.ellipse(CX, BASE_Y, 60, 18, 0, 0, Math.PI * 2);
-      ctx!.fillStyle = baseGrad;
-      ctx!.fill();
-      animRef.current = requestAnimationFrame(draw);
-    }
-
-    draw();
-    return () => cancelAnimationFrame(animRef.current);
-  }, []);
-
-  return <canvas ref={canvasRef} style={{ width: 260, height: 150, display: "block" }} />;
 }
 
 export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
   const { state } = useGame();
   const router = useRouter();
-  const [phase, setPhase] = useState<"spinning" | "revealed">("spinning");
+  const [phase, setPhase] = useState<"spinning" | "awakening" | "revealed">("spinning");
   const [cycles, setCycles] = useState(0);
   const [fortune, setFortune] = useState(0);
   const cyclesRef = useRef(0);
@@ -178,7 +65,7 @@ export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
         const f = Math.floor(Math.random() * 100) + 1;
         setCycles(cyclesRef.current);
         setFortune(f);
-        setPhase("revealed");
+        setPhase("awakening");
       }
     }, 100);
     return () => clearInterval(interval);
@@ -211,16 +98,9 @@ export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
   }
 
   return (
-    <div className="game-gate relative flex items-center justify-center">
+    <div className="game-gate awakened-gate relative flex items-center justify-center">
       <div className="relative w-full text-center px-4 max-w-md mx-auto" style={{ zIndex: 1 }}>
-        {phase === "spinning" && (
-          <div className="flex flex-col items-center gap-8">
-            <BlueFlame />
-            <p className="text-sm tracking-widest animate-pulse" style={{ color: "#93c5fd" }}>
-              经历轮回转世中...
-            </p>
-          </div>
-        )}
+        {phase !== "revealed" && <SpiritAwakening ready={phase === "awakening"} label={root.label} onComplete={() => setPhase("revealed")} />}
 
         {phase === "revealed" && (
           <div className="flex flex-col items-center gap-4 animate-[fadeIn_0.8s_ease-in] sm:gap-6">

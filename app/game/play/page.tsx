@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/components/game/GameProvider";
+import { useSceneAudio } from "@/components/game/GameAudio";
 import EventCard from "@/components/game/EventCard";
 import MarketModal from "@/components/game/MarketModal";
 import BattleModal from "@/components/game/BattleModal";
@@ -81,6 +82,7 @@ function BreakthroughPanel() {
   const realm = getRealmConfig(state.realmSlug);
   const details = calcBreakthroughDetails(state);
   const [result, setResult] = useState<"success" | "fail" | null>(null);
+  useSceneAudio(`breakthrough:${result ?? "ready"}`, {mood:result==="success"?"wander":"mystery",cue:result==="success"?"breakthrough":result==="fail"?"fail":"magic"},30);
   const lifespanCost = Math.max(1, Math.round((state.lifespanMax - state.age) * 0.02));
   const heartRate = state.realmSlug === "jiedan"
     ? Math.min(1, calcHeartDemonRate(state.emotion.positive, state.emotion.negative) + getHeartDemonBonus(state.inventory))

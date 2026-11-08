@@ -189,3 +189,68 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .guided-enter { animation: none; } .guided-panel { transition: none; } }
 
 .guided-card { max-width: 960px; margin-inline: auto; }
+
+/* Spirit-root cinematic: procedural blue fire, one collapse and one light reveal. */
+.awakening { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: #d5ecf4; background: #030a12; outline: none; }
+.awakening::backdrop { background: #030a12; }
+.awakening-world { position: absolute; inset: 0; opacity: 0; background: linear-gradient(0deg,#040e16 0%,#07152038 55%,#040d18a6), url('/game/scenes/opening/freedom.webp') center/cover; transform: scale(1.18); }
+.awakening-atmosphere { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%,#154e704a,transparent 45%),radial-gradient(ellipse at 50% 88%,#1b2b3e66,transparent 60%); }
+.awakening-atmosphere::after { content: ''; position: absolute; inset: 8%; border: 1px solid #9ecdeb12; border-radius: 50%; box-shadow: 0 0 100px #477dbe08, inset 0 0 100px #477dbe08; }
+.awakening-center { position: absolute; left: 50%; top: 43%; width: min(94vw, 560px, 75svh); aspect-ratio: 1; transform: translate(-50%,-50%); }
+.awakening-flame { position: absolute; inset: 0; transform-origin: 50% 58%; will-change: transform, opacity; }
+.spirit-flame, .spirit-flame canvas, .flame-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.spirit-flame canvas { z-index: 1; }
+.flame-fallback { padding: 16%; filter: drop-shadow(0 0 18px #479dff80); animation: flame-sway 2.5s ease-in-out infinite alternate; }
+.spirit-flame canvas[data-ready=true] + .flame-fallback { display: none; }
+.awakening-orbit { position: absolute; inset: 18%; top: 58%; height: 35%; border: 1px solid #91dbf04d; border-radius: 50%; transform: perspective(300px) rotateX(64deg) rotateZ(-15deg); box-shadow: 0 0 18px #54b4dd14,inset 0 0 18px #54b4dd14; }
+.orbit-two { inset-inline: 10%; top: 56%; height: 40%; border-style: dashed; border-color: #79c8ec24; transform: perspective(300px) rotateX(66deg) rotateZ(22deg); }
+.awakening-embers { position: absolute; inset: 5% 15% 12%; }
+.awakening-embers i { position: absolute; bottom: 15%; width: 2px; height: 3px; border-radius: 50%; background: #bdefff; box-shadow: 0 0 8px #6cd9ff; animation: ember-rise 3s linear infinite; }
+.awakening-seed { position: absolute; top: 58%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: 0; transform: translate(-50%,-50%); box-shadow: 0 0 14px 4px #d6f7ff, 0 0 60px 20px #63bce988; }
+.awakening-seed::after { content: ''; position: absolute; top: 3px; left: -70px; width: 148px; height: 1px; background: linear-gradient(90deg,transparent,#fff,transparent); }
+.awakening-copy { position: absolute; left: max(24px,env(safe-area-inset-left)); right: max(24px,env(safe-area-inset-right)); top: 73%; text-align: center; font-family: var(--font-serif); }
+.awakening-eyebrow { color: #8baac4; font-size: 12px; letter-spacing: .45em; }
+.awakening-copy p { margin-top: 16px; color: #d5ecf4; font-size: clamp(18px,4vw,24px); letter-spacing: .16em; }
+.awakening-copy strong { display: block; margin-top: 14px; font-size: 32px; color: #f0e6ca; font-weight: 400; letter-spacing: .2em; text-shadow: 0 0 30px #a9d6ff; }
+.awakening-controls { position: absolute; z-index: 3; inset: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) auto max(16px,env(safe-area-inset-left)); display: flex; justify-content: space-between; gap: 12px; }
+.awakening-controls button { min-height: 44px; padding: 10px 16px; border: 1px solid #91b9cf30; border-radius: 30px; background: #09152399; color: #a8c4d7; font-size: 13px; }
+.awakening-controls button:disabled { opacity: .3; }
+.awakening-flash { position: absolute; inset: 0; pointer-events: none; background: #f4fbff; opacity: 0; }
+.awakening[data-stage=expand] .awakening-flame { animation: flame-expand 900ms cubic-bezier(.3,0,.15,1) both; }
+.awakening[data-stage=collapse] .awakening-flame { animation: flame-collapse 750ms cubic-bezier(.7,0,.8,.3) both; }
+.awakening[data-stage=collapse] .awakening-seed { animation: seed-gather 750ms ease both; }
+.awakening[data-stage=collapse] .awakening-embers { animation: ember-gather 750ms ease-in both; }
+.awakening[data-stage=flash] .awakening-flash { animation: spirit-flash 520ms ease-out both; }
+.awakening[data-stage=flash] .awakening-world, .awakening[data-stage=reveal] .awakening-world { opacity: 1; transition: transform 1.8s ease-out; transform: scale(1); }
+.awakening[data-stage=flash] .awakening-center, .awakening[data-stage=reveal] .awakening-center { opacity: 0; }
+.awakening[data-stage=reveal] .awakening-copy { top: 62%; animation: world-arrive 1000ms ease both; }
+.awakened-gate { isolation: isolate; }
+.awakened-gate::before { content: ''; position: fixed; z-index: -1; inset: 0; background: linear-gradient(#061016d9,#07100ef2),url('/game/scenes/opening/freedom.webp') center/cover; pointer-events: none; }
+@keyframes flame-sway { from { transform: skewX(-3deg) scaleY(.97); } to { transform: skewX(3deg) scaleY(1.04); } }
+@keyframes ember-rise { 0% { opacity: 0; transform: translate(0,0); } 15% { opacity: .8; } 100% { opacity: 0; transform: translate(18px,-180px); } }
+@keyframes flame-expand { from { transform: scale(1); filter: brightness(1); } to { transform: scale(1.65); filter: brightness(1.5); } }
+@keyframes flame-collapse { 0% { transform: scale(1.65); filter: brightness(1.5); } 70% { opacity: 1; } 100% { transform: scale(.008); filter: brightness(3); opacity: 0; } }
+@keyframes seed-gather { 0%,55% { opacity: 0; } 85%,100% { opacity: 1; } }
+@keyframes ember-gather { to { transform: scale(.05); opacity: 0; } }
+@keyframes spirit-flash { 0% { opacity: 0; clip-path: circle(0% at 50% 48%); } 32% { opacity: 1; clip-path: circle(100% at 50% 48%); } 54% { opacity: 1; } 100% { opacity: 0; clip-path: circle(100% at 50% 48%); } }
+@keyframes world-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-height: 500px) { .awakening-center { width: min(55vw,75svh); top: 44%; } .awakening-copy { top: 69%; } .awakening-copy p { margin-top: 4px; font-size: 16px; } .awakening-eyebrow { font-size: 10px; } .awakening-copy strong { margin-top: 4px; font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .awakening *, .awakening *::after { animation: none !important; transition: none !important; } .awakening-flash { display: none; } .awakening-embers { display: none; } }
+
+.game-audio-panel { position: relative; z-index: 5; max-width: 1200px; margin: 8px auto; padding: 6px 12px; border: 1px solid #2b4035; border-radius: 16px; background: #0b1712; color: #b8ccc2; font-size: 13px; }
+.game-audio-row, .game-audio-buttons { display: flex; align-items: center; gap: 8px; }
+.game-audio-row { justify-content: space-between; }
+.game-audio-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c7bd97; }
+.game-audio-buttons { flex-shrink: 0; }
+.game-audio-panel button, .game-dialog-audio button { min-height: 44px; padding: 8px 10px; border: 1px solid #385346; border-radius: 12px; color: #d9e8df; background: #13271d; }
+.game-audio-panel button[aria-pressed=true], .game-dialog-audio button[aria-pressed=true] { color: #8ce9ba; border-color: #4b8064; }
+.game-audio-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0 6px; border-top: 1px solid #2b4035; }
+.game-audio-settings label { display: flex; min-height: 44px; align-items: center; gap: 9px; }
+.game-audio-settings input { accent-color: #76cfa6; }
+.game-audio-settings input[type=checkbox] { width: 20px; height: 20px; }
+.game-audio-volume, .game-audio-settings p { grid-column: 1 / -1; }
+.game-audio-volume input { flex: 1; min-width: 0; height: 32px; }
+.game-audio-settings p { color: #94afa0; line-height: 1.7; }
+.game-audio-settings a { color: #ceb576; text-decoration: underline; margin-left: 6px; }
+.game-dialog-audio { display: flex; justify-content: flex-end; padding: 4px 8px; background: #0b1712; }
+@media(max-width:640px) { .game-audio-panel { margin: 8px 12px; } .game-audio-buttons { gap: 5px; } .game-audio-panel button { padding-inline: 8px; } }

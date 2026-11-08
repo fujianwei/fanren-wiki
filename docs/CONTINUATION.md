@@ -1,14 +1,15 @@
 # 项目交接与继续开发说明
 
-> 最后更新：2026-11-06。本文是切换对话或更换开发者时的首要入口。
+> 最后更新：2026-11-08。本文是切换对话或更换开发者时的首要入口。每次工作还须阅读 [开发记录](DEVELOPMENT_LOG.md) 与 [远程开发说明](REMOTE_DEVELOPMENT.md)。
 
 ## **一、当前仓库状态**
 
 - 仓库：`https://github.com/fujianwei/fanren-wiki`
 - 主分支：`main`
-- 在线游戏：`https://fanren-wiki.vercel.app/game`
+- 正式游戏：`https://fanrenxx.top/game`；旧 Vercel 地址保留，存档不互通。
 - 技术栈：Next.js 16、React 19、TypeScript、Tailwind CSS 4
-- Vercel 已连接 GitHub `main`，推送后自动部署
+- 腾讯云使用仓库 `deploy/publish.sh` 按应用 commit 发布；GitHub `main` 上的 CI 验证不等于腾讯云部署。以正式站 `/version.json` 和开发日志的发布回执为准。
+- 新增音频设计见 [AUDIO_DESIGN.md](AUDIO_DESIGN.md)：6 首配乐、15 个音效、166 条逐场景映射；素材与许可证全部随仓库保存。当前验证/发布状态见开发记录，勿根据聊天记忆推断。
 
 当前已经完成的玩法并非旧版随机事件点击器，而是阶段制修仙人生模拟：
 
@@ -25,7 +26,7 @@
 
 必须继续保留：
 
-- 出生页蓝色火焰 Canvas 动画。
+- 出生页流动灵焰与扩张—收束—白光—仙境过场（WebGL + SVG 回退），以及可关闭的场景声音。
 - 现有出生文案。
 - 水墨修仙视觉基调。
 - `types/game.ts` 中已有的叙事类型。

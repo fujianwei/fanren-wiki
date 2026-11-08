@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import type { SceneArt } from "@/lib/game/scene-art";
+import { soundForScene } from "@/lib/game/audio-config";
+import { useSceneAudio } from "./GameAudio";
 
 interface Props {
   scene: SceneArt;
@@ -13,6 +15,7 @@ interface Props {
 }
 
 export default function PixelScene({ scene, children, className = "", priority = false, compact = false }: Props) {
+  useSceneAudio(scene.src, soundForScene(scene.src));
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const useFallback = failedSrc === scene.src && Boolean(scene.fallbackSrc);
   const src = useFallback ? scene.fallbackSrc! : scene.src;

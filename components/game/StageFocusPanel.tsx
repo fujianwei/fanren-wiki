@@ -88,7 +88,7 @@ export default function StageFocusPanel({ state, onSelect, onAdvance }: Props) {
                 <div><span className="text-sm text-mist-200">有所收获</span><p className="mt-1 text-base" style={{ color: selected.color }}>{selected.benefit}</p></div>
                 <div><span className="text-sm" style={{ color: selected.color }}>{selected.name} · 代价</span><p className="mt-1 text-sm leading-6 text-mist-100">{selected.cost}</p></div>
               </div>
-              <button className="guided-primary" disabled={leaving || advancing} onClick={advance}>{advancing ? "岁月正在展开…" : "推演这 " + years + " 年"}</button>
+              <button className="guided-primary" data-audio-cue="transition" disabled={leaving || advancing} onClick={advance}>{advancing ? "岁月正在展开…" : "推演这 " + years + " 年"}</button>
               <p className="text-center text-sm text-mist-200">点击后岁月才会前行，你会遇见这段人生的经历。</p>
               <button className="guided-back" disabled={leaving || advancing} onClick={() => goTo("choose")}>← 换一种过法</button>
             </>}

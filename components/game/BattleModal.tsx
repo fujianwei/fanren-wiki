@@ -5,6 +5,8 @@ import GameDialog from "./GameDialog";
 import { useGame } from "./GameProvider";
 import type { RealmSlug } from "@/types/game";
 import { REALM_ORDER } from "@/lib/game/labels";
+import { isBeastEncounter } from "@/lib/game/audio-config";
+import { useGameAudio, useSceneAudio } from "./GameAudio";
 
 interface BattleOption {
   text: string;
@@ -58,6 +60,9 @@ export default function BattleModal({
   const [phase, setPhase] = useState<"intro" | "fighting" | "result">("intro");
   const [result, setResult] = useState<string | null>(null);
   const [totalScore, setTotalScore] = useState(0);
+  const { play } = useGameAudio();
+  const beast = isBeastEncounter(enemyName);
+  useSceneAudio(`battle:${enemyName}:${phase}`, {mood:phase==="result"?(totalScore>0?"peace":"farewell"):(beast?"beast":"rival"),cue:phase==="result"?(totalScore>0?"good":"fail"):(beast?"beast":"sword")},40);
 
   // 境界差距修正
   const playerIdx = REALM_ORDER.indexOf(state.realmSlug);
@@ -70,6 +75,7 @@ export default function BattleModal({
   function handleOption(option: BattleOption) {
     // 检查消耗
     if (option.cost?.lingshi && state.lingshi < option.cost.lingshi) return;
+    if (currentRound < rounds.length - 1) play(beast ? "hit" : "swing");
 
     // 扣除消耗
     if (option.cost?.lingshi) {
@@ -185,6 +191,7 @@ export default function BattleModal({
                 {rounds.map((_, i) => (
                   <div
                     key={i}
+                    data-audio-cue="none"
                     className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: i < currentRound ? "#4ade9a" : i === currentRound ? "#e8f0ec" : "#1a2820" }}
                   />
