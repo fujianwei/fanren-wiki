@@ -1,6 +1,12 @@
 # 腾讯云部署记录
 
-## 当前正式版本（2026-12-12）
+## 当前正式版本（2026-12-12） · 一炷浮生
+
+- 北京时间 17 时 45 分部署到 `/opt/fanren/releases/f5e37eb08cc3c091dfd810b8181b054564d4a0ca`。GitHub [自动检查](https://github.com/fujianwei/fanren-wiki/actions/runs/48959338270) 成功。正式域名与旧 Vercel 页面均已确认标题。
+- 公网 /version.json 和服务器记录一致，fanren、nginx 均 active，检查时 NRestarts 为 0。已确认上版 db8137b 保留。回滚旧版会恢复旧标题。
+- 部分新连接出现重置，验收包括开启正常 TLS 验证的浏览器重试。具体情况见开发记录。
+
+## 历史版本（2026-12-12） · 预览图优化
 
 - 腾讯云于北京时间 17 时 28 分切换到 `/opt/fanren/releases/db8137bf343c3f74fdf6c54c5f4cf3c303013353`。首页直达游戏，保留原域名、进度和图鉴。
 - GitHub [自动检查](https://github.com/fujianwei/fanren-wiki/actions/runs/48957792183) 成功。公网 /version.json 与部署日志一致，fanren 和 nginx 为 active，检查时 NRestarts 为 0。

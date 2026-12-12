@@ -1,0 +1,66 @@
+{
+  "commit": "f5e37eb08cc3c091dfd810b8181b054564d4a0ca",
+  "date": "2026-12-12",
+  "title": "一炷浮生",
+  "browser": "Headless Chrome",
+  "base": "https://fanrenxx.top",
+  "report": [
+    {
+      "width": 320,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "legacyEventResume": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "legacyEventResume": true,
+      "reducedMotion": false
+    },
+    {
+      "width": 1440,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "legacyEventResume": true,
+      "reducedMotion": false
+    }
+  ],
+  "errors": [],
+  "paceAndReloadWidths": [
+    320,
+    390,
+    844,
+    1440
+  ],
+  "mockShareAndLifespanWarningWidth": 390,
+  "network": "Some initial connections were reset. Tests retried navigation with TLS verification enabled. The errors array only includes page errors and HTTP audio errors in completed audio checks."
+}

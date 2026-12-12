@@ -7,7 +7,7 @@
 - 仓库：`https://github.com/fujianwei/fanren-wiki`
 - 主分支：`main`
 - 正式游戏：`https://fanrenxx.top/game`；旧 Vercel 地址保留，存档不互通。
-- 线上应用版本为 db8137bf343c3f74fdf6c54c5f4cf3c303013353（2026-12-12），游戏主菜单、移动端引导、旧档恢复和图鉴预览已上线。后续纯文档提交不改变应用版本。
+- 正式站使用《一炷浮生》应用 f5e37eb08cc3c091dfd810b8181b054564d4a0ca（2026-12-12）。主菜单和结局分享已更名，阶段可选留力、如常或倾力。后续纯文档提交不改变应用版本。
 - 技术栈：Next.js 16、React 19、TypeScript、Tailwind CSS 4
 - 腾讯云使用仓库 `deploy/publish.sh` 按应用 commit 发布；GitHub `main` 上的 CI 验证不等于腾讯云部署。以正式站 `/version.json` 和开发日志的发布回执为准。
 - 新增音频设计见 [AUDIO_DESIGN.md](AUDIO_DESIGN.md)：6 首配乐、15 个音效、166 条逐场景映射；素材与许可证全部随仓库保存。当前验证/发布状态见开发记录，勿根据聊天记忆推断。
