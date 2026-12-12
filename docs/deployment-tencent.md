@@ -1,6 +1,11 @@
 # 腾讯云部署记录
 
-## 当前正式版本（2026-12-12） · 一炷浮生
+## 当前正式版本（2026-12-12） · 题字校正
+
+- 北京时间 18 时 08 分切换到 `/opt/fanren/releases/aea491d780223ff7e6f51d4917cf94c387b2d2fa`。公网版本与服务器部署记录一致，[自动检查](https://github.com/fujianwei/fanren-wiki/actions/runs/48961390943) 通过。
+- 检查时 fanren 与 nginx 均 active，NRestarts 为 0。回滚版本为 f5e37eb08cc3c091dfd810b8181b054564d4a0ca。正式站 [20 组排版检查](verification/title-2026-12-12.json) 通过。
+
+## 历史版本（2026-12-12） · 一炷浮生
 
 - 北京时间 17 时 45 分部署到 `/opt/fanren/releases/f5e37eb08cc3c091dfd810b8181b054564d4a0ca`。GitHub [自动检查](https://github.com/fujianwei/fanren-wiki/actions/runs/48959338270) 成功。正式域名与旧 Vercel 页面均已确认标题。
 - 公网 /version.json 和服务器记录一致，fanren、nginx 均 active，检查时 NRestarts 为 0。已确认上版 db8137b 保留。回滚旧版会恢复旧标题。

@@ -1,0 +1,227 @@
+{
+  "commit": "aea491d780223ff7e6f51d4917cf94c387b2d2fa",
+  "site": "https://fanrenxx.top/game",
+  "browser": "Headless Chrome",
+  "layouts": [
+    {
+      "width": 2555,
+      "height": 1218,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 2044,
+      "height": 974,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "saved": false,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 2555,
+      "height": 1218,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 2044,
+      "height": 974,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "saved": true,
+      "tilted": [],
+      "heightDelta": 0,
+      "sealDelta": 0,
+      "axisError": 0.0078125,
+      "sealCentered": true,
+      "fits": true
+    }
+  ]
+}
