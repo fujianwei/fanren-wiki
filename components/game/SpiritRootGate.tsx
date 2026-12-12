@@ -19,7 +19,8 @@ interface CompleteOptions {
   seed?: number;
 }
 
-interface Props {
+export interface GateProps {
+  onBack?: () => void;
   onComplete: (spiritRoot: SpiritRoot, fortune: number, options?: CompleteOptions) => void;
   dailyKey?: string;
 }
@@ -47,7 +48,7 @@ function getRootStyle(fortune: number) {
   };
 }
 
-export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
+export default function SpiritRootGate({ onComplete, dailyKey, onBack }: GateProps) {
   const { state } = useGame();
   const router = useRouter();
   const [phase, setPhase] = useState<"spinning" | "awakening" | "revealed">("spinning");
@@ -103,52 +104,16 @@ export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
         {phase !== "revealed" && <SpiritAwakening ready={phase === "awakening"} label={root.label} onComplete={() => setPhase("revealed")} />}
 
         {phase === "revealed" && (
-          <div className="flex flex-col items-center gap-4 animate-[fadeIn_0.8s_ease-in] sm:gap-6">
-            <div className="relative flex items-center justify-center" style={{ width: 96, height: 96 }}>
-              <div
-                className="absolute inset-0 rounded-full animate-pulse"
-                style={{ backgroundColor: root.glowColor, filter: "blur(14px)" }}
-              />
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center"
-                style={{ border: `2px solid ${root.borderColor}`, boxShadow: `0 0 20px ${root.glowColor}` }}
-              >
-                <span className="text-lg font-bold font-serif" style={{ color: root.textColor }}>
-                  {root.label[0]}
-                </span>
-              </div>
+          <div className="revelation">
+            <div className="spirit-sigil" style={{color:root.textColor,boxShadow:"0 0 55px "+root.glowColor}}>{root.label[0]}</div>
+            <p>经历了 {cycles} 世轮回后，这一世你终于有了灵根。</p>
+            <div>
+              <p className="text-xs tracking-[.28em]">你的灵根</p>
+              <h1 style={{color:root.textColor}}>{root.label}</h1>
+              <p className="text-gold-bright">{root.desc}</p>
             </div>
-
-            <div className="space-y-3">
-              <p className="text-sm leading-relaxed" style={{ color: "#b8ccc2" }}>
-                经历了{" "}
-                <span className="font-bold text-base" style={{ color: "#e8f0ec" }}>{cycles}</span>
-                {" "}世轮回后，
-              </p>
-              <p className="font-serif text-base" style={{ color: "#e8f0ec" }}>
-                这一世你终于有了灵根。
-              </p>
-            </div>
-
-            <div
-              className="px-6 py-3 rounded-xl text-center"
-              style={{
-                border: `1px solid ${root.borderColor}`,
-                backgroundColor: root.glowColor === "transparent" ? "rgba(74,222,154,0.03)" : root.glowColor,
-              }}
-            >
-              <p className="text-sm tracking-widest mb-1" style={{ color: root.textColor }}>你的灵根</p>
-              <p className="font-serif font-bold text-lg" style={{ color: root.textColor }}>{root.label}</p>
-              <p className="text-sm mt-1" style={{ color: "#93ad9f" }}>{root.desc}</p>
-            </div>
-
-            <div className="rounded-xl px-4 py-3 text-center" style={{ backgroundColor: "#0e1610", border: "1px solid #1a2820" }}>
-              <p className="text-[13px] leading-relaxed" style={{ color: "#93ad9f" }}>
-                灵根决定起步快慢与擅长的路，不封死秘境、禁术、乱星海与飞升。此后能走多远，交给选择。
-              </p>
-            </div>
-
-            {state.phase === "playing" && (
+            <p>灵根决定起步快慢与擅长的路，不封死秘境、禁术、乱星海与飞升。此后能走多远，交给选择。</p>
+            {(state.phase === "playing" || state.phase === "breakthrough") && (
               <button onClick={() => router.push("/game/play")} className="btn-secondary w-full">
                 继续第 {state.lifeNumber} 世 · {state.age}岁
               </button>
@@ -178,7 +143,7 @@ export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
                 <span className="text-[11px] tracking-[.18em]" style={{ color: todayCelestial.color }}>今日天象 · {todayCelestial.name}</span>
                 <span className="text-[11px]" style={{ color: "#8da998" }}>{daily.dateKey} · {daily.spiritRoot.name}</span>
               </div>
-              <p className="mt-1 text-[13px] leading-5" style={{ color: "#779285" }}>{todayCelestial.epithet}。{todayCelestial.description}</p>
+              <p className="mt-1 text-[13px] leading-5" style={{ color: "#adc4be" }}>{todayCelestial.epithet}。{todayCelestial.description}</p>
             </div>
 
             <button onClick={handleStart} className="btn-primary w-full">
@@ -189,23 +154,19 @@ export default function SpiritRootGate({ onComplete, dailyKey }: Props) {
               今日同命 · 直接看看这一世
             </button>
 
-            <Link href="/game/atlas" className="text-[13px]" style={{ color: "#7d998a" }}>
+            <Link href="/game/atlas" className="text-[13px]" style={{ color: "#acbfb7" }}>
               命途图鉴 · 已见 {atlas.seen}/{atlas.total} · 未见 {atlas.unseen}
             </Link>
 
-            <button onClick={handleReroll} className="btn-secondary">
+            <button onClick={handleReroll} className="reroll-link">
               再入轮回，重塑天资
             </button>
+            <button className="gate-back" onClick={onBack}>返回主菜单</button>
           </div>
         )}
       </div>
 
-      <style jsx>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
+
     </div>
   );
 }

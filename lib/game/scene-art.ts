@@ -277,8 +277,8 @@ export function getEndingScene(endingType: string): SceneArt {
 export function getActionArt(text: string): { id: ActionArtId; src: string; label: string; accent: string } {
   const rules: Array<[ActionArtId, RegExp]> = [
     ["heal", /疗伤|养伤|治伤|服药|服丹|养病|续命|延寿|恢复/],
-    ["fight", /战|击杀|出手|攻击|决战|镇压|斗法|杀|斩|劈|灭|逼问|强行闯|迎战|处决/],
-    ["travel", /出海|远行|游历|离开|启程|踏入|进入|探索|下山|动身|前往|追寻/],
+    ["fight", /战|击杀|出手|攻击|决战|镇压|斗法|杀|斩|劈|灭|逼问|强行闯|迎战|处决|硬抗|以伤换伤/],
+    ["travel", /出海|远行|游历|离开|启程|踏入|进入|探索|下山|动身|前往|追寻|脱身|逃离|撤退/],
     ["cultivate", /修炼|闭关|吐纳|冲关|突破|渡劫|悟道|炼化|打坐|守心|凝聚|参悟/],
     ["trade", /买|卖|交易|灵石|价钱|报酬|收下|借|送|赠|投资|换取|账|委托|取走|拿走|占为己有/],
     ["bond", /救|护|陪|答应|帮助|相信|同门|旧友|师尊|弟子|亲人|家人|故人|人情|等他|等她|同行/],

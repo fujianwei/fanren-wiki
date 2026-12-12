@@ -54,10 +54,6 @@ export default function EventCard({ event, onChoose }: Props) {
             </span>
           )}
         </div>
-        <div className="absolute right-4 top-4 hidden text-right sm:block md:right-6 md:top-6">
-          <div className="text-[11px] tracking-[.24em]" style={{ color: "rgba(220,234,226,.55)" }}>SCENE</div>
-          <div className="font-serif text-[13px]" style={{ color: "rgba(235,244,239,.78)" }}>{scene.label}</div>
-        </div>
         <div className="scene-caption absolute inset-x-0 bottom-0 px-5 pb-5 md:px-7 md:pb-6">
           <div className="mb-2 flex items-end justify-between gap-4">
             <h2 className="font-serif text-2xl font-bold leading-tight md:text-[32px]" style={{ color: "#f2f7f4", textShadow: "0 2px 24px rgba(0,0,0,.8)" }}>{event.title}</h2>

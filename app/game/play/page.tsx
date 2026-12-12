@@ -109,7 +109,7 @@ function BreakthroughPanel() {
     <section className="overflow-hidden rounded-[26px]" style={{ backgroundColor: "#0d1712", border: `1px solid ${result === "fail" ? "#ef6b6255" : "#d4a84355"}`, boxShadow: "0 28px 100px rgba(0,0,0,.34)" }}>
       <PixelScene scene={scene} priority compact>
         <div className="scene-caption absolute inset-x-0 bottom-0 px-5 pb-4 md:px-6 md:pb-5">
-          <div className="mb-1 text-[11px] tracking-[.28em]" style={{ color: "rgba(221,231,225,.55)" }}>{state.realmSlug === "huashen" ? "THE FINAL GATE" : "TRIBULATION"}</div>
+          <div className="mb-1 text-[11px] tracking-[.28em]" style={{ color: "rgba(221,231,225,.55)" }}>{state.realmSlug === "huashen" ? "天门" : "渡劫"}</div>
           <h2 className="font-serif text-2xl font-bold" style={{ color: result === "fail" ? "#ff9d95" : "#f1f7f4", textShadow: "0 2px 20px rgba(0,0,0,.9)" }}>
             {result === "success" ? "冲关成功" : result === "fail" ? "冲关失败" : `冲关 · ${NEXT_REALM_NAMES[state.realmSlug]}`}
           </h2>
@@ -196,11 +196,11 @@ function JourneyCompanion({ state, onOpenLife }: { state: GameState; onOpenLife:
   const maxAxis = Math.max(1, ...axes.map((axis) => state.narrative.axes[axis]));
 
   return (
-    <aside className="relative z-10 hidden w-[272px] flex-shrink-0 flex-col gap-3 xl:flex">
+    <aside className="companion relative z-10 hidden w-[272px] flex-shrink-0 flex-col gap-3 xl:flex">
       <section className="overflow-hidden rounded-2xl" style={{ backgroundColor: "rgba(12,21,16,.86)", border: "1px solid #273c31", backdropFilter: "blur(14px)" }}>
         <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid #1d2e26" }}>
           <span className="font-serif text-sm font-bold" style={{ color: "#e8f0ec" }}>此生正在成为</span>
-          <span className="text-[11px] tracking-[.18em]" style={{ color: "#8da998" }}>INNER COMPASS</span>
+          <span className="text-[11px] tracking-[.18em]" style={{ color: "#8da998" }}>本心</span>
         </div>
         <div className="space-y-3 px-4 py-4">
           {axes.map((axis, index) => (
@@ -218,7 +218,7 @@ function JourneyCompanion({ state, onOpenLife }: { state: GameState; onOpenLife:
       </section>
 
       <section className="rounded-2xl px-4 py-4" style={{ backgroundColor: "rgba(12,21,16,.86)", border: "1px solid #273c31", backdropFilter: "blur(14px)" }}>
-        <div className="mb-2 text-[11px] tracking-[.2em]" style={{ color: "#8da998" }}>NEAREST BOND</div>
+        <div className="mb-2 text-[11px] tracking-[.2em]" style={{ color: "#8da998" }}>此生至交</div>
         {relation ? (
           <>
             <div className="font-serif text-sm font-bold" style={{ color: "#dfece5" }}>{relation.name}</div>
@@ -229,7 +229,7 @@ function JourneyCompanion({ state, onOpenLife }: { state: GameState; onOpenLife:
 
       <section className="rounded-2xl px-4 py-4" style={{ backgroundColor: "rgba(12,21,16,.86)", border: "1px solid #273c31", backdropFilter: "blur(14px)" }}>
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-[11px] tracking-[.2em]" style={{ color: "#8da998" }}>OPEN THREADS</span>
+          <span className="text-[11px] tracking-[.2em]" style={{ color: "#8da998" }}>未竟因果</span>
           <span className="text-[11px]" style={{ color: "#8a7442" }}>{threads.length} 条</span>
         </div>
         {threads.length ? threads.map((thread) => (
@@ -242,7 +242,7 @@ function JourneyCompanion({ state, onOpenLife }: { state: GameState; onOpenLife:
 
       {lastLife && (
         <section className="rounded-2xl px-4 py-4" style={{ backgroundColor: "rgba(16,14,8,.8)", border: "1px solid #493a1f" }}>
-          <div className="mb-1 text-[11px] tracking-[.2em]" style={{ color: "#786334" }}>THREE-LIFE MIRROR</div>
+          <div className="mb-1 text-[11px] tracking-[.2em]" style={{ color: "#786334" }}>三生镜</div>
           <div className="text-[13px] leading-5" style={{ color: "#b9aa7a" }}>前世：{lastLife.endingTitle} · {lastLife.finalAge}岁</div>
         </section>
       )}
@@ -257,7 +257,7 @@ function JourneyCompanion({ state, onOpenLife }: { state: GameState; onOpenLife:
 export default function GamePlayPage() {
   const { state, dispatch } = useGame();
   const router = useRouter();
-  const [currentEvent, setCurrentEvent] = useState<GameEvent | null>(null);
+  const currentEvent = state.pendingEvent;
   const [eventResult, setEventResult] = useState<{
     title: string;
     choice: string;
@@ -273,7 +273,7 @@ export default function GamePlayPage() {
   const [showBattle, setShowBattle] = useState(false);
   const [battleEnemy, setBattleEnemy] = useState<{ id?: string; name: string; realm: RealmSlug; desc: string } | null>(null);
   const [showSectChoice, setShowSectChoice] = useState(false);
-  const processedStage = useRef(-1);
+  const processedStage = useRef<string | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -286,11 +286,12 @@ export default function GamePlayPage() {
 
   useEffect(() => {
     if (state.phase !== "playing" || !state.lastSettlement || currentEvent || eventResult || state.injury === "dying") return;
-    if (processedStage.current === state.lastSettlement.stage || state.resolvedEventStage === state.lastSettlement.stage) return;
-    processedStage.current = state.lastSettlement.stage;
+    const stageKey = state.runSeed + ":" + state.lastSettlement.stage;
+    if (processedStage.current === stageKey || state.resolvedEventStage === state.lastSettlement.stage) return;
+    processedStage.current = stageKey;
     const event = pickStageEvent(state);
     if (!event) return;
-    dispatch({ type: "RECORD_EVENT", eventId: event.id, threadId: event.story?.threadId });
+    dispatch({ type: "RECORD_EVENT", eventId: event.id, threadId: event.story?.threadId, pendingEvent: event });
     dispatch({
       type: "ADD_TIMELINE",
       entry: {
@@ -302,7 +303,6 @@ export default function GamePlayPage() {
         threadId: event.story?.threadId,
       },
     });
-    setTimeout(() => setCurrentEvent(event), 0);
   }, [state, currentEvent, eventResult, dispatch]);
 
   function applyEffect(effect: EventEffect, activeEvent: GameEvent): string | null {
@@ -409,7 +409,6 @@ export default function GamePlayPage() {
       scene: getSceneForEvent(activeEvent, state.realmSlug),
       action: getActionArt(option.text),
     });
-    setCurrentEvent(null);
   }
 
   function closeResult() {
@@ -461,7 +460,7 @@ export default function GamePlayPage() {
           onOpenSect={() => setShowSectChoice(true)}
         />
 
-        <div className="flex items-start gap-4">
+        <div className="story-layout flex items-start gap-4">
           <div id="game-story" className="min-w-0 flex-1">
             {!state.heartIntent ? (
               <FateOpening state={state} onChoose={(intent) => dispatch({ type: "SET_HEART_INTENT", intent })} />
@@ -475,7 +474,7 @@ export default function GamePlayPage() {
               <section className="overflow-hidden rounded-[26px]" style={{ backgroundColor: "#0d1712", border: "1px solid #ef6b6266", boxShadow: "0 28px 100px rgba(0,0,0,.38)" }}>
                 <PixelScene scene={getSceneById("battle")} priority compact>
                   <div className="scene-caption absolute inset-x-0 bottom-0 px-5 pb-5 md:px-6">
-                    <div className="mb-1 text-[11px] tracking-[.3em]" style={{ color: "rgba(255,190,184,.6)" }}>BETWEEN LIFE AND DEATH</div>
+                    <div className="mb-1 text-[11px] tracking-[.3em]" style={{ color: "rgba(255,190,184,.6)" }}>命悬一线</div>
                     <h1 className="font-serif text-2xl font-bold" style={{ color: "#ff9f96", textShadow: "0 2px 20px rgba(0,0,0,.9)" }}>你已濒临陨落</h1>
                     <p className="mt-1 text-[13px] leading-5 md:text-sm" style={{ color: "rgba(239,205,200,.72)" }}>这一次，先活下来。你可以散财求医，也可以拿寿元换一条命。</p>
                   </div>
@@ -509,14 +508,14 @@ export default function GamePlayPage() {
             ) : (
               <div className="space-y-3">
                 {state.lastSettlement && (
-                  <section className="flex flex-col gap-2 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundColor: "rgba(13,23,18,.90)", border: "1px solid #273c31", backdropFilter: "blur(14px)" }}>
+                  <section className="settlement flex flex-col gap-2 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundColor: "rgba(13,23,18,.90)", border: "1px solid #273c31", backdropFilter: "blur(14px)" }}>
                     <div className="flex items-center gap-3">
                       <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg font-serif text-[13px]" style={{ color: state.lastSettlement.breakthroughReady ? "#d4a843" : "#6fedb5", backgroundColor: "#111d17", border: "1px solid #2b4236" }}>
                         {state.lastSettlement.breakthroughReady ? "破" : "岁"}
                       </span>
                       <div>
                         <div className="font-serif text-sm font-bold" style={{ color: state.lastSettlement.breakthroughReady ? "#e8c86a" : "#d8e6df" }}>{state.lastSettlement.headline}</div>
-                        <div className="mt-0.5 text-[11px]" style={{ color: "#678274" }}>{state.lastSettlement.fromAge}–{state.lastSettlement.toAge}岁 · {state.lastSettlement.lines.join(" · ")}</div>
+                        <div className="mt-0.5 text-[11px]" style={{ color: "#9db8ae" }}>{state.lastSettlement.fromAge}–{state.lastSettlement.toAge}岁 · {state.lastSettlement.lines.join(" · ")}</div>
                       </div>
                     </div>
                     {state.lastSettlement.breakthroughReady && <span className="rounded-full px-2.5 py-1 text-[11px]" style={{ color: "#d4a843", backgroundColor: "#1a160b", border: "1px solid #d4a84333" }}>修为已至巅峰</span>}

@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import type { SceneArt } from "@/lib/game/scene-art";
 import { soundForScene } from "@/lib/game/audio-config";
+import InkIcon from "./InkIcon";
 import { useSceneAudio } from "./GameAudio";
 
 interface Props {
@@ -19,6 +20,7 @@ export default function PixelScene({ scene, children, className = "", priority =
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const useFallback = failedSrc === scene.src && Boolean(scene.fallbackSrc);
   const src = useFallback ? scene.fallbackSrc! : scene.src;
+  const viewer = useRef<HTMLDialogElement>(null);
   const alt = `${scene.label}场景`;
 
   return (
@@ -63,6 +65,12 @@ export default function PixelScene({ scene, children, className = "", priority =
       />
       </div>
       {children}
+      <button className="inspect-art" aria-label={"查看原画 · " + scene.label} title="查看原画" onClick={()=>viewer.current?.showModal()}><InkIcon name="eye" size={20}/></button>
+      <dialog ref={viewer} className="art-viewer" aria-label={alt} onClick={()=>viewer.current?.close()}>
+        <Image src={src} alt={alt} fill sizes="100vw" unoptimized style={{objectFit:"contain"}}/>
+        <button aria-label="关闭原画"><InkIcon name="close"/></button>
+        <span>{scene.label}</span>
+      </dialog>
     </div>
   );
 }

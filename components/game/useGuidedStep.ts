@@ -13,7 +13,9 @@ export function useGuidedStep<T>(initial: T) {
   useEffect(() => {
     if (!moved.current) return;
     panel.current?.focus({ preventScroll: true });
-    panel.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    if ((panel.current?.getBoundingClientRect().top ?? 0) < 0) {
+      panel.current?.closest("section")?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }, [step]);
 
   function goTo(next: T) {

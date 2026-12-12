@@ -1,0 +1,256 @@
+@font-face {
+  font-family: "Shan";
+  src: url("/fonts/shan.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --brush: "Shan", "Kaiti SC", KaiTi, serif;
+  --gold: #ebcf91;
+  --pale: #f7efd6;
+  --rule: #b2a27a4d;
+  --paper: #102123;
+}
+.game-loading { min-height:100svh; font:40px var(--brush); color:var(--gold) }
+.game-audio-panel { position:relative; z-index:35; margin:auto; width:min(1200px, 100% - 32px); padding-top:max(6px,var(--safe-top)); }
+.game-audio-row,.game-audio-buttons,.game-audio-row a,.audio-heading,.game-dialog-audio button,.awakening-controls button {display:flex;align-items:center;gap:8px}
+.game-audio-row,.audio-heading {justify-content:space-between}
+.game-audio-row a {font-size:13px;letter-spacing:.14em;color:#c9d5cc}
+.game-audio-buttons {margin-left:auto}
+.game-audio-buttons button,.game-dialog-audio button,.awakening-controls button {display:flex;align-items:center;justify-content:center;color:var(--pale);background:#0b1a20bd;border:1px solid #ead5a663;border-radius:50%;min-width:44px;height:44px;backdrop-filter:blur(10px)}
+.game-audio-buttons button[aria-pressed=true],.game-audio-buttons button[aria-expanded=true] {color:var(--gold);border-color:currentColor}
+.game-dialog-audio button,.awakening-controls button {border-radius:5px;padding:0 15px;font-size:13px}
+.game-audio-settings,.game-audio-panel [role=status] {position:absolute;top:calc(100% + 8px);right:0;width:min(328px,100%);padding:10px 18px 18px;border:1px solid #998b6a;background:#0c191df7;border-radius:8px;box-shadow:0 12px 60px #0008;font-size:14px}
+.game-audio-panel [role=status] {top:100%;color:#ffdcb4}
+.game-audio-panel:has(.game-audio-settings) [role=status] {top:calc(100% + 280px)}
+.audio-heading {grid-column:1/-1;border-bottom:1px solid var(--rule);color:var(--gold);letter-spacing:.14em}
+.audio-heading button {display:grid;place-items:center}
+.game-audio-settings p {font-size:12px}
+.game-audio-settings input {accent-color:#debe83}
+[data-view=game] .game-audio-panel {position:absolute;inset:0 0 auto;width:auto;padding:max(22px,var(--safe-top)) max(3.4vw,var(--safe-right)) 0;pointer-events:none}
+[data-view=game] .game-audio-panel :is(button,.game-audio-settings,[role=status]) {pointer-events:auto}
+[data-view=game] .game-audio-settings,[data-view=game] [role=status] {right:max(3.4vw,var(--safe-right));max-width:92vw}
+.title-screen {min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:1fr auto auto;color:var(--pale);--center:70%;background:#111d25}
+.vista,.vista::after,.fireflies {position:absolute;inset:0}
+.vista {z-index:-1;touch-action:pan-y}
+.vista img {object-fit:cover;object-position:42% 50%;animation:landscape 1s ease both}
+.vista::after {content:"";background:linear-gradient(180deg,#08131b22,transparent 35%,transparent 52%,#0614196b 69%,#061116ea 96%),radial-gradient(ellipse at 70% 32%,#fff2cd55,transparent 34%)}
+.title-mark,.title-actions {position:relative;justify-self:center;left:calc(var(--center) - 50%);text-align:center;animation:guided-arrive .8s ease-out}
+.title-mark {align-self:center;color:#13282c;text-shadow:0 1px 10px #fff4cdad,0 0 36px #fff2d6;margin-top:5vh;pointer-events:none}
+.title-mark h1 {display:flex;align-items:center;justify-content:center;font:clamp(64px,7vw,136px)/1.24 var(--brush);letter-spacing:-.045em;white-space:nowrap;transform:rotate(-3deg)}
+.title-mark h1 span {writing-mode:vertical-rl;font:normal .2em/1.15 var(--brush);padding:.28em .12em;color:#fff0cb;letter-spacing:.12em;background:#a33929;border:2px solid #a33929;box-shadow:inset 0 0 0 1px #fce6bfbb;border-radius:3px;text-shadow:none;transform:rotate(6deg);margin-left:.3em}
+.title-mark p {display:flex;align-items:center;justify-content:center;gap:16px;font:clamp(16px,1.5vw,26px)/1.8 var(--font-serif);letter-spacing:.33em;font-weight:bold;margin-top:14px}
+.title-mark p::before,.title-mark p::after {content:"";height:1px;background:currentColor;width:12%;opacity:.6}
+[data-vista="1"] .title-mark,[data-vista="2"] .title-mark {color:#fff3cc;text-shadow:0 2px 8px #102135,0 1px 24px #13223b}
+[data-vista="1"] .vista::after,[data-vista="2"] .vista::after {background:linear-gradient(180deg,#0815304a,transparent 55%,#08151af5 99%),radial-gradient(ellipse at 70% 32%,#0f233874,transparent 36%)}
+.title-actions {display:grid;justify-items:center;width:clamp(280px,24vw,380px);gap:12px;margin-bottom:clamp(28px,6vh,105px)}
+.imperial,.guided-primary,.btn-primary {display:flex;align-items:center;justify-content:center;gap:20px;width:100%;min-height:58px;padding:10px 14px;background:linear-gradient(105deg,#c19052,#f6dda0 34%,#ffebbb 54%,#d4a364);color:#302317;box-shadow:inset 0 0 0 3px #eacc90,inset 0 0 0 4px #976831,inset 0 0 20px #8d641f4d,0 6px 24px #0005;border-radius:4px;font:700 18px/1.4 var(--font-serif);letter-spacing:.16em;transition:filter .22s,transform .22s}
+.imperial::before,.imperial::after {content:"";width:9px;height:9px;border:1px solid #89602c;transform:rotate(45deg);box-shadow:inset 0 0 0 2px #edd19a;background:#88632d}
+.revelation .btn-primary,.start-sheet .imperial,.title-actions .imperial {font:24px/1.4 var(--brush)}
+.title-actions .imperial {font-size:29px;min-height:66px}
+.sub-action,.btn-secondary {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #ddc8979c;background:#08191ebf;color:var(--pale);font:18px var(--font-serif);letter-spacing:.16em;border-radius:4px;min-height:52px;backdrop-filter:blur(8px);transition:background .2s}
+.save-line {font-size:14px;letter-spacing:.15em;text-shadow:0 1px 5px #000}
+.title-foot {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 3.2vw max(3.3vh,var(--safe-bottom));text-shadow:0 2px 4px #000}
+.vistas,.title-extras,.title-extras a,.title-extras button,.vistas button,.scene-dots {display:flex;align-items:center;justify-content:center}
+.vistas,.title-extras {font:16px var(--font-serif);letter-spacing:.14em}
+.title-extras {gap:25px}
+.title-extras a,.title-extras button {gap:10px}
+.title-extras small,.title-foot svg {color:var(--gold)}
+.title-extras small {letter-spacing:.04em;font:14px Georgia}
+.scene-dots {gap:8px;margin-top:10px}
+.scene-dots i {width:5px;height:5px;transform:rotate(45deg);border:1px solid #ecd49f}
+.scene-dots i[data-current=true] {background:var(--gold)}
+.fireflies {z-index:1;pointer-events:none}
+.fireflies i {position:absolute;width:3px;height:3px;border-radius:50%;background:#fff0aa;box-shadow:0 0 7px 2px #fcd48299;animation:glimmer 9s infinite ease-in-out}
+@keyframes glimmer {0%,100%{opacity:0;transform:translate(0,20px)}40%{opacity:1}90%{opacity:.1;transform:translate(28px,-64px)}}
+@keyframes landscape {from{opacity:.3;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@media (hover:hover) {
+  .imperial:hover,.btn-primary:hover,.guided-primary:hover {filter:brightness(1.1);transform:translateY(-2px)}
+  .sub-action:hover,.btn-secondary:hover,.game-audio-row button:hover {background:#224249}
+  .title-foot :is(button,a):hover {color:var(--gold)}
+}
+.start-sheet {text-align:center;display:grid;justify-items:center;gap:16px;padding:18px 26px 30px;color:#c2d3cd}
+.start-sheet h2 {font:36px var(--brush);color:var(--gold)}
+.start-sheet svg,.replace-note {color:var(--gold)}
+.start-sheet .imperial {margin-top:10px}
+@media(max-aspect-ratio: 11/10),(max-width:740px) {
+  .title-screen {--center:50%}
+  .title-mark {align-self:start;margin-top:max(13svh,84px);color:#fff2ce;text-shadow:0 2px 5px #172734,0 1px 22px #13233c}
+  .title-mark h1 {font-size:clamp(48px,15vw,100px)}
+  .title-mark p {font-size:clamp(14px,3.7vw,18px);margin-top:8px;font-weight:500}
+  .vista img {object-position:30% 50%}
+  [data-vista="1"] .vista img {object-position:42% 50%}
+  [data-vista="2"] .vista img {object-position:44% 50%}
+  .title-screen .vista::after {background:linear-gradient(#071622bb,#11283a75 21%,transparent 37%,transparent 57%,#061519ad 74%,#071318f7)}
+  .title-actions {width:min(74vw,340px);gap:10px;margin-bottom:4svh}
+  .title-actions .imperial {font-size:24px;min-height:56px}
+  .title-actions .sub-action {min-height:48px;font-size:16px}
+  .title-foot {padding:0 12px max(18px,var(--safe-bottom));gap:0}
+  .title-extras,.vistas {font-size:14px;letter-spacing:.06em}
+  .title-extras {gap:13px;margin-right:7px}
+  .title-extras a,.title-extras button {gap:5px}
+  .title-extras:has(button) small {display:none}
+  [data-view=game] .game-audio-panel {padding-top:max(12px,var(--safe-top))}
+}
+@media(max-width:370px){.title-extras:has(button) svg{display:none}.title-foot{padding-inline:2px}.title-actions{margin-bottom:2svh}}
+@media(max-height:540px) and (orientation:landscape){
+  .title-screen{--center:70%}.title-mark{margin-top:24px;align-self:center}
+  .title-mark h1{font-size:clamp(35px,6vw,62px)}.title-mark p{margin:0;font-size:12px}
+  .title-actions{gap:5px;margin:6px 0;width:225px}.title-actions .imperial,.title-actions .sub-action{min-height:44px;padding:4px;font-size:18px}
+  .title-foot{padding:0 16px 6px}.save-line{font-size:12px}
+}
+
+/* 轮回与灵根 */
+.game-gate {min-height:100svh;padding: max(70px,calc(var(--safe-top) + 55px)) 8px max(24px,var(--safe-bottom));background:linear-gradient(#06131682,#081417ab),url('/game/scenes/opening/freedom.webp') center/cover fixed}
+.revelation {display:grid;justify-items:center;gap:15px;padding:30px clamp(18px,4vw,32px) 20px;border:1px solid #dcc38c80;outline:1px solid #dfc48636;outline-offset:-7px;border-radius:6px;background:linear-gradient(#102326ed,#0a161afc);box-shadow:0 18px 90px #0008;animation:guided-arrive .6s both;color:#c6d4cd;font-size:14px}
+.spirit-sigil {display:grid;place-items:center;position:relative;border:1px solid currentColor;border-radius:50%;width:74px;height:74px;margin:8px auto 12px;font:42px var(--brush);background:radial-gradient(#52847777,transparent)}
+.spirit-sigil::before,.spirit-sigil::after {position:absolute;content:"";border:1px solid currentColor;inset:4px;transform:rotate(45deg);opacity:.56}
+.spirit-sigil::after {inset:-7px;border-radius:50%;border-style:dashed;opacity:.36;animation:orbit 90s linear infinite}
+@keyframes orbit {to{transform:rotate(405deg)}}
+.revelation h1 {font:46px/1.35 var(--brush);letter-spacing:.12em;text-indent:.12em}
+.revelation .sky-note {border-radius:4px;text-align:left;background:#102327!important}
+.revelation :is(a,.gate-back,.reroll-link) {display:grid;place-items:center;font-size:13px;margin-block:-7px;letter-spacing:.08em}
+.reroll-link {color:var(--gold)}
+.game-dialog {border:1px solid #aa936780;border-radius:10px;background:#0c191c;color:#ebe5cc;box-shadow:0 0 0 4px #111f21,0 24px 96px #000b}
+.game-dialog[open] {animation:sheet-enter .24s both}
+@keyframes sheet-enter {from{opacity:0;translate:0 14px}to{opacity:1;translate:0}}
+.game-dialog::backdrop {background:#020b11ba;backdrop-filter:blur(7px)}
+.game-dialog-audio {background:#0b181c;border-bottom:1px solid var(--rule);padding:6px 15px}
+.game-dialog-audio button {border:0;background:none;font-size:13px;color:#d9cba6}
+.game-drawer {border-radius:0}
+.game-dialog :is(.rounded-xl,.rounded-2xl),.game-page :is(.rounded-2xl,.rounded-xl) {border-radius:6px}
+.game-dialog .text-\[11px\],.game-page .text-\[11px\] {font-size:12px}
+.game-ui :where(button,a):active:not(:disabled) {filter:brightness(1.18)}
+/* 局内 */
+[data-view=play],[data-view=atlas],[data-view=ending] {min-height:100svh;background:radial-gradient(ellipse at top,#1b3336,transparent 75%),#081214}
+.game-play {padding-top:8px;min-height:calc(100svh - 52px)}
+.game-status,.game-toolbar,.companion section,.companion>button,.settlement {border:1px solid var(--rule)!important;border-radius:6px!important;background:#0d1c1fee!important}
+.game-status {position:relative}
+.game-status .identity {padding:10px 15px 0}
+.jade-seal {width:32px;height:32px;display:grid;place-items:center;color:#e8dbab;border:1px solid #d8c08e77;outline:1px solid #d8c08e4d;outline-offset:-4px;border-radius:50%;background:linear-gradient(140deg,#32534e,#10242b);font:19px var(--font-serif)}
+.metrics {padding:10px 12px}
+.metrics>div {border-left:1px solid #d7be8026;padding-left:14px}
+.metrics>div:first-child {border:none;padding-left:4px}
+.metrics>div>div:first-child,.heritage {color:#a1bbb6}
+.metrics>div>div:last-child {margin-top:0;font-family:Georgia,serif}
+.game-tool-button {gap:5px;letter-spacing:.1em;color:#d5dbcf;font-size:12px;border-radius:4px}
+.game-tool-button svg {color:#ddc58e}
+.game-tool-button:active,.game-tool-button:hover {background:#24403d}
+.game-hud {margin-bottom:16px}
+.game-status [role=progressbar] {height:3px;background:#253435}
+.game-status [role=progressbar]>div {background:linear-gradient(90deg,#538d85,#9cdbb8)}
+@media(min-width:960px) {
+  .game-status {display:grid;grid-template-columns:auto 1fr;align-content:center}
+  .game-status .identity {grid-column:1;grid-row:1;padding:13px 18px 0;justify-content:flex-start;gap:20px}
+  .game-status .heritage {grid-row:2;grid-column:1;display:block;padding:2px 16px 13px 58px}
+  .metrics {grid-column:2;grid-row:1/3;align-self:center}
+  .metrics>div {padding-inline:3px;text-align:center}
+  .game-status [role=progressbar] {position:absolute;inset:auto 0 0}
+  .game-tool-button {min-width:54px}
+}
+@media(max-width:767px) {
+  .game-play {padding-inline:max(10px,var(--safe-left)) max(10px,var(--safe-right));padding-top:5px}
+  .game-toolbar {border-radius:0!important;border-width:1px 0 0!important;backdrop-filter:blur(18px);box-shadow:0 -10px 32px #03101399}
+  .game-hud {margin-bottom:10px}
+  .game-tool-button {min-height:50px;gap:3px}
+  .metrics {grid-template-columns:1.28fr 1fr .9fr .75fr;padding:7px 10px}
+  .metrics>div {padding-left:10px}
+  .game-status .identity {padding:8px 12px 0}
+  .jade-seal {width:27px;height:27px;font-size:16px}
+  .game-audio-row a {font-size:12px}
+  .game-audio-buttons button {background:none;border:none}
+  .game-audio-buttons {gap:0}
+  .game-audio-panel {width:calc(100% - 24px);padding-top:var(--safe-top)}
+  [data-view=game] .game-audio-buttons {gap:8px}
+  [data-view=game] .game-audio-buttons button {background:#0a181fb8;border:1px solid var(--rule)}
+}
+.guided-card,#game-story>article,#game-story>section:not(.vows),.vows {border:1px solid var(--rule)!important;overflow:hidden;background:linear-gradient(125deg,#132527,#0b171a)!important;border-radius:7px;box-shadow:0 24px 60px #0004}
+.guided-progress {background:#0b191ccc;border-color:var(--rule);padding:0 20px;min-height:43px;font-size:13px;letter-spacing:.1em}
+.guided-progress li[aria-current=step] {color:var(--gold);border-bottom:2px solid var(--gold)}
+.guided-progress li {line-height:42px;padding:0 5px}
+.guided-progress .guided-back {padding-inline:0}
+.guided-body {gap:14px;padding:22px}
+.guided-back {color:#b6c9c1;letter-spacing:.06em}
+.guided-primary {font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:.09em;margin-inline:auto;max-width:480px}
+.guided-quote {font-size:clamp(20px,2.1vw,28px);color:#eed9aa;letter-spacing:.05em;text-wrap:balance}
+.guided-plan {border-color:var(--rule);background:#102123;border-radius:5px}
+.guided-details {text-align:center}
+.guided-enter .scene-media {aspect-ratio:2.65}
+.scene-frame .scene-caption {background:linear-gradient(transparent,#061013a1 42%,#0a171afc);padding:72px 24px 18px}
+.scene-frame .scene-caption p {color:#dee6df!important;line-height:1.75}
+.scene-caption h2 {font-family:var(--font-serif);letter-spacing:.055em}
+.inspect-art,.art-viewer button {position:absolute;top:12px;right:12px;border-radius:50%;border:1px solid #e1d0a36b;background:#061418ab;backdrop-filter:blur(6px);color:var(--pale);display:grid;place-items:center}
+.art-viewer {position:fixed;inset:0;margin:0;background:#03090bf7;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;color:var(--pale);cursor:zoom-out}
+.art-viewer::backdrop {background:#03090b}
+.art-viewer span {position:absolute;bottom:max(18px,var(--safe-bottom));left:50%;transform:translateX(-50%);letter-spacing:.28em;text-shadow:0 1px 6px #000}
+.art-viewer button {top:max(14px,var(--safe-top))}
+body:has(.art-viewer[open]) {overflow:hidden}
+.origins,.vows {max-width:960px;margin:auto}
+#game-story .vows {padding-block:clamp(10px,3vh,40px);background:linear-gradient(#08181abf,#091719 86%),url('/game/scenes/fate/ascension_choice-2.webp') center/cover!important}
+.vows>div:first-child {text-align:center;padding-block:30px}
+.vows>div:first-child>div {color:var(--gold)!important}
+.vows button,.intent-grid button,#game-story article button:not(.inspect-art,.art-viewer button) {border-radius:5px}
+.vows .group {min-height:180px;border-color:var(--rule)!important;background:#0d1e20df!important}
+.vows .group>div:nth-child(2),.intent-grid .font-bold {font-size:17px}
+.intent-grid .leading-5 {color:#c4d0c9!important}
+.chapters .scene-caption h2 {font-size:clamp(20px,2vw,28px);font-weight:700}
+.chapters .scene-caption p {margin-top:5px}
+.focus-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.focus-grid button {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px 15px;text-align:left;border:1px solid #b8c8b43d;border-radius:5px;overflow:hidden;isolation:isolate;background:#0b181b;transition:border-color .25s,transform .25s}
+.focus-grid button::before {content:"";position:absolute;inset:0;background:linear-gradient(110deg,#091719f5 10%,#091719b8 72%,#0917196b),var(--art) center/cover;z-index:-1;transition:transform .4s}
+.focus-grid button[aria-pressed=true] {border-color:var(--tint)}
+.focus-grid strong {font:700 17px/1.5 var(--font-serif);display:flex;gap:9px;align-items:center;letter-spacing:.08em}
+.focus-grid strong span {font:21px var(--brush);display:grid;place-items:center;color:var(--tint);border:1px solid color-mix(in srgb,var(--tint) 58%,transparent);background:#07141ab3;width:31px;height:31px;border-radius:4px}
+.focus-grid button>span {font-size:13px;color:#d3dfd9;line-height:1.65}
+.focus-grid small {font-size:12px;color:color-mix(in srgb,var(--tint) 70%,white);margin-top:auto}
+.focus-hint {display:flex;gap:10px;flex-wrap:wrap;color:#a8bbb5;font-size:12px}
+.focus-hint span {color:var(--gold)}
+@media(hover:hover) {
+  .focus-grid button:hover {border-color:var(--tint);transform:translateY(-2px)}
+  .focus-grid button:hover::before {transform:scale(1.06)}
+  .intent-grid button:hover,.vows button:hover,#game-story article .group:hover {border-color:#d7c18a!important}
+}
+@media(max-width:767px) {
+  .guided-enter .scene-media {aspect-ratio:2.07}
+  .guided-body {padding:13px;gap:12px}
+  .guided-progress {padding:0 13px;letter-spacing:.02em;font-size:12px;min-height:38px}
+  .guided-progress ol {gap:5px}
+  .guided-progress li {padding:0 2px}
+  .guided-primary {font-size:16px;min-height:52px}
+  .scene-frame .scene-caption {padding:14px 16px;background:#0d1b1f}
+  .guided-enter .scene-caption {position:absolute;inset:auto 0 0;padding:46px 14px 12px;background:linear-gradient(transparent,#081619b8 40%,#0e1d20)}
+  .scene-frame .scene-caption h2 {font-size:20px}
+  .scene-frame .scene-caption p {font-size:14px}
+  .guided-enter .scene-caption p {font-size:13px}
+  .origins .scene-media {aspect-ratio:1.85}
+  .origins .scene-caption h2 {font-size:19px}
+  .intent-grid button {padding:11px;min-height:74px}
+  .vows>div:first-child {padding:14px 18px 0}
+  .vows .group {min-height:auto;padding:12px}
+  .vows .group>div:first-child {margin-bottom:6px}
+  .focus-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .focus-grid button {padding:10px;gap:6px}
+  .focus-grid strong {font-size:16px;gap:6px;letter-spacing:.02em}
+  .focus-grid strong span {width:26px;height:26px;font-size:18px}
+  .focus-grid small {line-height:1.55}
+  .focus-hint {display:grid;gap:2px}
+  .inspect-art {top:6px;right:7px}
+}
+@media(max-width:360px){.guided-body{padding:10px}.focus-grid button{padding:8px}.guided-progress .guided-back{font-size:12px}.scene-frame .scene-caption h2{font-size:18px}}
+/* 命途图鉴 */
+.game-page {background:linear-gradient(#08161977,#081619 520px),url('/game/scenes/fate/ancient_tomb-1.webp') center top/100% auto no-repeat}
+.codex {background:linear-gradient(#07141893,#071418 510px),url('/game/scenes/events/yy_008.webp') center top/cover fixed}
+.codex h1 {font:48px var(--brush);letter-spacing:.08em}
+.atlas-filters {margin-bottom:18px;display:flex;border-bottom:1px solid var(--rule)}
+.atlas-filters button {flex:1;max-width:108px;color:#b2c6c0;font-size:14px}
+.atlas-filters button[aria-pressed=true] {color:var(--gold);border-bottom:2px solid}
+.atlas-gallery article {overflow:hidden;position:relative;isolation:isolate;border-radius:6px!important}
+.atlas-art {height:98px;margin:-16px -16px 12px;background-size:cover;background-position:center}
+.atlas-gallery [data-seen=false] .atlas-art {filter:grayscale(.8) brightness(.55);mask-image:linear-gradient(black,transparent)}
+.atlas-gallery article h2 {font-size:18px}
+.empty-atlas {grid-column:1/-1;text-align:center;padding:50px 0;color:#b2c6c0}
+.empty-atlas:not(:only-child) {display:none}
+@media(max-width:639px){
+  .atlas-gallery article {padding-left:110px;min-height:130px}
+  .atlas-art {position:absolute;left:0;top:0;bottom:0;width:100px;height:auto;margin:0;mask-image:linear-gradient(90deg,black,transparent)}
+  .atlas-gallery [data-seen=false] .atlas-art {mask-image:linear-gradient(90deg,black,transparent)}
+}

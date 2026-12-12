@@ -89,7 +89,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <GameContext.Provider value={{ state, dispatch }}>
-      {hydrated ? children : <div className="game-loading" role="status">正在续接此生命途…</div>}
+      {hydrated ? children : <div className="game-loading" role="status"><span>凡人修仙传</span></div>}
     </GameContext.Provider>
   );
 }

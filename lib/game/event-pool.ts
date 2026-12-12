@@ -5,7 +5,7 @@ import eventsYuanying from "@/content/game/events-yuanying.json";
 import eventsZhuji from "@/content/game/events-zhuji.json";
 import eventsLife from "@/content/game/events-life.json";
 import { getCelestialWeight } from "@/lib/game/daily";
-import { pickFateThreadEvent } from "@/lib/game/narrative";
+import { buildFateThreadEvent, FATE_THREADS, pickFateThreadEvent } from "@/lib/game/narrative";
 import { createRandom } from "@/lib/game/random";
 import type { EventCondition, GameEvent, GameState } from "@/types/game";
 
@@ -110,6 +110,23 @@ function buildObsessionEcho(state: GameState): GameEvent | null {
       },
     ],
   };
+}
+
+/** Before pendingEvent, the most recent unresolved encounter lived only in the timeline. */
+export function restoreLegacyEvent(state: GameState): GameEvent | undefined {
+  if (state.phase !== "playing" || !state.lastSettlement || state.resolvedEventStage === state.stage) return;
+  const entry = state.timeline?.slice().reverse().find(item =>
+    item.stage === state.stage && item.eventId && (item.kind === "life" || item.kind === "thread")
+  );
+  const id = entry?.eventId;
+  if (!id || id !== state.eventHistory.at(-1)) return;
+  if (id.startsWith("obsession:")) return buildObsessionEcho(state) ?? undefined;
+  if (id.startsWith("fate:")) {
+    const [, threadId, stage] = id.split(":");
+    const thread = FATE_THREADS.find(item => item.id === threadId);
+    if (thread) return buildFateThreadEvent(thread, Number(stage) - 1, state.realmSlug) ?? undefined;
+  }
+  return BASE_EVENTS.find(event => event.id === id);
 }
 
 export function pickStageEvent(state: GameState): GameEvent | null {

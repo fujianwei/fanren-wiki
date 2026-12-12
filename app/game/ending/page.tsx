@@ -66,7 +66,7 @@ function EndingContent() {
         <section className="mb-4 overflow-hidden rounded-[26px]" style={{ border: `1px solid ${color}55`, boxShadow: `0 28px 100px ${color}12` }}>
           <PixelScene scene={scene} priority>
             <div className="scene-caption absolute inset-x-0 bottom-0 px-5 pb-6 text-center md:px-8 md:pb-8">
-              <div className="mb-2 text-[11px] tracking-[0.4em]" style={{ color: "rgba(231,239,234,.55)" }}>THE LEDGER OF A LIFE</div>
+              <div className="mb-2 text-[11px] tracking-[0.4em]" style={{ color: "rgba(231,239,234,.55)" }}>此生结卷</div>
               <h1 className="font-serif text-3xl font-bold md:text-5xl" style={{ color, textShadow: "0 3px 28px rgba(0,0,0,.9)" }}>{summary.title}</h1>
               <p className="mt-2 text-[13px] md:text-sm" style={{ color: "#ead597", textShadow: "0 1px 12px rgba(0,0,0,.8)" }}>{summary.subtitle}</p>
             </div>
@@ -244,8 +244,8 @@ ${summary.lifeOathTitle ? `命誓：${summary.lifeOathTitle}（${summary.lifeOat
               >
                 {shareState || "分享这一世"}
               </button>
-              <Link href="/game" className="btn-secondary block py-2.5 rounded-full text-sm mt-2">重新抽灵根，再入轮回</Link>
-              <Link href="/" className="block py-2 text-sm mt-1" style={{ color: "#8da998" }}>回到现世</Link>
+              <Link href="/game?draw=1" className="btn-secondary block py-2.5 rounded-full text-sm mt-2">重新抽灵根，再入轮回</Link>
+              <Link href="/game" className="block py-2 text-sm mt-1" style={{ color: "#8da998" }}>返回主菜单</Link>
             </div>
           </div>
         </div>

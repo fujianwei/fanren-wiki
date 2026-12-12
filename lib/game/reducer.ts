@@ -1,4 +1,5 @@
 import { calcXpGain, getRealmConfig } from "@/lib/game/engine";
+import { restoreLegacyEvent } from "@/lib/game/event-pool";
 import { recordLifeInAtlas } from "@/lib/game/atlas";
 import { getDailyCelestial } from "@/lib/game/daily";
 import { getAutoSaveItem, ITEM_MAP } from "@/lib/game/items";
@@ -195,8 +196,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         celestialId: action.celestialId,
       });
 
-    case "HYDRATE_RUN":
-      return rehydrateRelations(action.state);
+    case "HYDRATE_RUN": {
+      const run = rehydrateRelations(action.state);
+      return run.pendingEvent ? run : { ...run, pendingEvent: restoreLegacyEvent(run) };
+    }
 
     case "SET_HEART_INTENT":
       return applyHeartIntent(state, action.intent);
@@ -223,7 +226,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
     case "ADVANCE_STAGE": {
-      if (state.phase !== "playing" || !state.stageFocus) return state;
+      if (state.phase !== "playing" || !state.stageFocus || state.pendingEvent) return state;
       const { state: advanced } = advanceStage(state);
       const nextState = advanced.phase === "ended"
         ? { ...advanced, endingSummary: buildEndingSummary(advanced) }
@@ -331,6 +334,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         eventHistory: [...state.eventHistory, action.eventId],
+        pendingEvent: action.pendingEvent ?? state.pendingEvent,
         turn,
         narrative: { ...state.narrative, threads },
       };
@@ -346,7 +350,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         action.threadUpdate,
         state.stage
       );
-      const nextState = { ...state, ...updated, resolvedEventStage: state.stage };
+      const nextState = { ...state, ...updated, pendingEvent: undefined, resolvedEventStage: state.stage };
       return nextState.phase === "ended"
         ? { ...nextState, endingSummary: buildEndingSummary(nextState) }
         : nextState;

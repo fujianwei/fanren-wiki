@@ -316,6 +316,7 @@ export interface GameState {
   focusHistory: Array<{ stage: number; focusId: FocusId; fromAge: number; toAge: number }>;
   lastSettlement: StageSettlement | null;
   resolvedEventStage: number | null;
+  pendingEvent?: GameEvent;
   relations: Record<string, RelationState>;
   timeline: TimelineEntry[];
   flags: Record<string, boolean | number | string>;
@@ -341,7 +342,7 @@ export type GameAction =
   | { type: "ADD_FATE"; amount: number }
   | { type: "ADD_ENEMY"; enemy: Enemy }
   | { type: "REMOVE_ENEMY"; enemyId: string }
-  | { type: "RECORD_EVENT"; eventId: string; threadId?: string }
+  | { type: "RECORD_EVENT"; eventId: string; threadId?: string; pendingEvent?: GameEvent }
   | {
       type: "APPLY_NARRATIVE";
       record: ChoiceMemory;

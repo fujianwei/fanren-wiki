@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { useGame } from "@/components/game/GameProvider";
-import SpiritRootGate from "@/components/game/SpiritRootGate";
+import GameTitle from "@/components/game/GameTitle";
 import type { RunMode, SpiritRoot } from "@/types/game";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -22,7 +22,7 @@ function GameEntry() {
     router.push("/game/play");
   }
 
-  return <SpiritRootGate onComplete={handleGateComplete} dailyKey={linkedDailyKey} />;
+  return <GameTitle onComplete={handleGateComplete} dailyKey={linkedDailyKey} key={linkedDailyKey ?? "free"} />;
 }
 
 export default function GamePage() {

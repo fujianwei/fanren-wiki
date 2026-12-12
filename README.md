@@ -6,6 +6,14 @@
 
 场景声音：6 首 CC0 配乐、15 个音效，覆盖 166 个场景，支持音乐/音效独立开关。详见 [声音设计](docs/AUDIO_DESIGN.md) 与 [素材鸣谢](public/audio/CREDITS.md)。
 
+## 游戏入口
+
+打开 [首页](https://fanrenxx.top/) 即可进入游戏主菜单。初次游玩可选“开启新生”或“今日同命”，已有进度可选“继续此生”。存档保存在当前域名的浏览器中，清除站点数据前注意保留进度。
+
+- 主菜单、开局与场景切换见 `components/game/GameTitle.tsx`。界面样式见 `app/journey.css`。
+- 场景右上角可展开原画。手机底栏可打开命途、行囊、灵市、历练、择道和图鉴。
+- 题字采用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的本地 WOFF2 子集，许可见 [SIL OFL 1.1](public/fonts/OFL.txt)。
+
 ## 核心体验
 
 - 抽灵根，得一句待验证的命格谶语。

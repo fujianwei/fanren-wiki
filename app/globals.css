@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", monospace;
-  --font-serif: Georgia, "Noto Serif SC", serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", SimSun, serif;
 
   /* 背景层 */
   --color-ink-950: #0a0e0d;
@@ -34,72 +34,9 @@
   --color-mist-200: #b8ccc2;
   --color-mist-400: #6a8878;
 
-  /* bamboo-* 别名（保持旧代码兼容） */
-  --color-bamboo-50: #0a0e0d;
-  --color-bamboo-100: #111a16;
-  --color-bamboo-200: #1a2820;
-  --color-bamboo-300: #22c47a;
-  --color-bamboo-400: #4ade9a;
-  --color-bamboo-500: #6fedb5;
-  --color-bamboo-600: #a8f5d4;
-  --color-bamboo-700: #e8f0ec;
 }
 
-body {
-  background-color: #0a0e0d;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(74, 222, 154, 0.10) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(212, 168, 67, 0.07) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 70% at 50% 50%, rgba(34, 196, 122, 0.05) 0%, transparent 70%);
-  color: #e8f0ec;
-  font-family: var(--font-sans);
-}
-
-/* 主按钮 */
-.btn-primary {
-  background: linear-gradient(135deg, #22c47a, #4ade9a);
-  color: #0a0e0d;
-  border: none;
-  border-radius: 100px;
-  padding: 12px 36px;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  box-shadow: 0 0 24px rgba(74,222,154,0.3), 0 4px 12px rgba(0,0,0,0.4);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
-  font-family: var(--font-serif);
-}
-.btn-primary:hover {
-  box-shadow: 0 0 36px rgba(74,222,154,0.45), 0 4px 16px rgba(0,0,0,0.5);
-  transform: translateY(-1px);
-}
-
-/* 次要按钮 */
-.btn-secondary {
-  background: transparent;
-  color: #6fedb5;
-  border: 1px solid rgba(74,222,154,0.35);
-  border-radius: 100px;
-  padding: 11px 32px;
-  font-size: 14px;
-  letter-spacing: 0.2em;
-  cursor: pointer;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  font-family: var(--font-serif);
-}
-.btn-secondary:hover {
-  border-color: #4ade9a;
-  box-shadow: 0 0 16px rgba(74,222,154,0.15);
-}
-
-.btn-primary:disabled,
-.btn-secondary:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
+body { background: #091417; color:#e5ebe5; font-family:var(--font-sans); }
 
 /* Shared mobile foundations: preserve browser zoom and respect notches. */
 :root {
@@ -118,8 +55,6 @@ button:not(:disabled), a { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 100; padding: .75rem 1rem; background: #a8f5d4; color: #0a0e0d; border-radius: .5rem; }
 .skip-link:focus { top: max(8px, var(--safe-top)); }
-.site-page { padding-left: max(16px, var(--safe-left)); padding-right: max(16px, var(--safe-right)); }
-.site-nav { padding: var(--safe-top) max(16px, var(--safe-right)) 0 max(16px, var(--safe-left)); }
 .btn-primary, .btn-secondary { min-height: 48px; line-height: 1.6; letter-spacing: .08em; padding: 12px 20px; }
 .game-ui { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
 .game-ui :where(button, a) { min-height: 44px; }
@@ -225,7 +160,7 @@ button:disabled { cursor: not-allowed; }
 .awakening[data-stage=flash] .awakening-center, .awakening[data-stage=reveal] .awakening-center { opacity: 0; }
 .awakening[data-stage=reveal] .awakening-copy { top: 62%; animation: world-arrive 1000ms ease both; }
 .awakened-gate { isolation: isolate; }
-.awakened-gate::before { content: ''; position: fixed; z-index: -1; inset: 0; background: linear-gradient(#061016d9,#07100ef2),url('/game/scenes/opening/freedom.webp') center/cover; pointer-events: none; }
+
 @keyframes flame-sway { from { transform: skewX(-3deg) scaleY(.97); } to { transform: skewX(3deg) scaleY(1.04); } }
 @keyframes ember-rise { 0% { opacity: 0; transform: translate(0,0); } 15% { opacity: .8; } 100% { opacity: 0; transform: translate(18px,-180px); } }
 @keyframes flame-expand { from { transform: scale(1); filter: brightness(1); } to { transform: scale(1.65); filter: brightness(1.5); } }
@@ -237,13 +172,6 @@ button:disabled { cursor: not-allowed; }
 @media (max-height: 500px) { .awakening-center { width: min(55vw,75svh); top: 44%; } .awakening-copy { top: 69%; } .awakening-copy p { margin-top: 4px; font-size: 16px; } .awakening-eyebrow { font-size: 10px; } .awakening-copy strong { margin-top: 4px; font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { .awakening *, .awakening *::after { animation: none !important; transition: none !important; } .awakening-flash { display: none; } .awakening-embers { display: none; } }
 
-.game-audio-panel { position: relative; z-index: 5; max-width: 1200px; margin: 8px auto; padding: 6px 12px; border: 1px solid #2b4035; border-radius: 16px; background: #0b1712; color: #b8ccc2; font-size: 13px; }
-.game-audio-row, .game-audio-buttons { display: flex; align-items: center; gap: 8px; }
-.game-audio-row { justify-content: space-between; }
-.game-audio-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c7bd97; }
-.game-audio-buttons { flex-shrink: 0; }
-.game-audio-panel button, .game-dialog-audio button { min-height: 44px; padding: 8px 10px; border: 1px solid #385346; border-radius: 12px; color: #d9e8df; background: #13271d; }
-.game-audio-panel button[aria-pressed=true], .game-dialog-audio button[aria-pressed=true] { color: #8ce9ba; border-color: #4b8064; }
 .game-audio-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0 6px; border-top: 1px solid #2b4035; }
 .game-audio-settings label { display: flex; min-height: 44px; align-items: center; gap: 9px; }
 .game-audio-settings input { accent-color: #76cfa6; }
@@ -253,4 +181,3 @@ button:disabled { cursor: not-allowed; }
 .game-audio-settings p { color: #94afa0; line-height: 1.7; }
 .game-audio-settings a { color: #ceb576; text-decoration: underline; margin-left: 6px; }
 .game-dialog-audio { display: flex; justify-content: flex-end; padding: 4px 8px; background: #0b1712; }
-@media(max-width:640px) { .game-audio-panel { margin: 8px 12px; } .game-audio-buttons { gap: 5px; } .game-audio-panel button { padding-inline: 8px; } }

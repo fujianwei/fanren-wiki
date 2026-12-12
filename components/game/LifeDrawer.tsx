@@ -29,7 +29,7 @@ export default function LifeDrawer({ open, onClose }: { open: boolean; onClose: 
       <aside className="flex min-h-0 flex-1 flex-col" style={{ backgroundColor: "#0b130f", borderLeft: "1px solid #31463b", boxShadow: "-28px 0 80px rgba(0,0,0,.45)" }}>
         <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid #203129" }}>
           <div>
-            <div className="text-[11px] tracking-[.32em]" style={{ color: "#5f7e6e" }}>LIFE LEDGER</div>
+            <div className="text-[11px] tracking-[.32em]" style={{ color: "#5f7e6e" }}>命途 · 人生志</div>
             <div className="font-serif text-lg font-bold" style={{ color: "#edf5f1" }}>{state.characterName} · 此生档案</div>
           </div>
           <button onClick={onClose} aria-label="关闭此生档案" className="dialog-close grid place-items-center rounded-full text-lg" style={{ color: "#8ba295", border: "1px solid #2a4035" }}>×</button>

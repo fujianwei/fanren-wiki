@@ -21,7 +21,7 @@ export default function FateOpening({ state, onChoose }: { state: GameState; onC
   const titles = ["你的命格谶语 · " + state.prophecy.title, "今日天象 · " + celestial.name, "入世之前，先问本心"];
 
   return (
-    <section className="guided-card" aria-label="入世引导">
+    <section className="guided-card origins" aria-label="入世引导">
       <div className="guided-progress">
         <ol className="flex items-center gap-3" aria-label="引导进度">
           {["命格", "天象", "本心"].map((label, index) => <li key={label} aria-current={step === index ? "step" : undefined} className={step === index ? "text-gold-bright" : "text-mist-200"}>{index + 1} · {label}</li>)}
@@ -30,23 +30,20 @@ export default function FateOpening({ state, onChoose }: { state: GameState; onC
       </div>
       <div ref={panel} tabIndex={-1} aria-label={titles[step]} className={"guided-panel " + (leaving ? "is-leaving" : "")}>
         <div key={step} className="guided-enter">
-          <PixelScene scene={getSceneById("cave")} priority compact>
+          <PixelScene scene={step === 0 ? getSceneById("cave") : step === 1 ? getSceneById("ascension_choice") : getIntentScene("freedom")} priority compact>
             <div className="scene-caption text-center">
-              {step === 2 && <div className="mb-2 text-[11px] tracking-[.36em]" style={{ color: "rgba(231,239,234,.55)" }}>FATE BEFORE THE FIRST STEP</div>}
               <h2 className="font-serif text-2xl font-bold text-mist-100 md:text-3xl">{titles[step]}</h2>
               {step === 2 && <p className="mt-2 text-[13px] leading-6 md:text-sm" style={{ color: "rgba(226,237,230,.78)" }}>灵根只决定你从哪里出发。此后每一步，都是你自己选的。</p>}
             </div>
           </PixelScene>
           <div className="guided-body">
             {step === 0 && <>
-              <p className="text-center text-sm text-gold-bright">你的命格谶语 · {state.prophecy.title}</p>
               <blockquote className="guided-quote">「{state.prophecy.text}」</blockquote>
               <p className="text-center text-sm text-mist-200">它只是一个假设。你可以应验它，也可以逆着它活。</p>
               <button className="guided-primary" disabled={leaving} onClick={() => goTo(1)}>看看今日天象 →</button>
             </>}
             {step === 1 && <>
               <div className="text-center">
-                <p className="font-serif text-2xl font-bold" style={{ color: celestial.color }}>{celestial.name}</p>
                 <p className="mt-3 text-base leading-8 text-mist-100">{celestial.description}</p>
                 <p className="mt-2 text-sm text-mist-200">{celestial.epithet}</p>
               </div>
@@ -55,7 +52,7 @@ export default function FateOpening({ state, onChoose }: { state: GameState; onC
             </>}
             {step === 2 && <>
               <p className="text-sm text-mist-200">选择此世最放不下的执念</p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="intent-grid grid gap-2 sm:grid-cols-2">
           {INTENTS.map((intent) => {
             const art = getIntentScene(intent.id);
             return (
@@ -63,7 +60,7 @@ export default function FateOpening({ state, onChoose }: { state: GameState; onC
                 key={intent.id}
                 disabled={leaving}
                 onClick={() => onChoose(intent.id)}
-                className="group relative flex min-h-[112px] items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-left transition-all hover:-translate-y-0.5"
+                className="group relative flex min-h-[88px] items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-left transition-all hover:-translate-y-0.5"
                 style={{ backgroundColor: "#101b15", border: `1px solid ${intent.accent}38` }}
               >
                 <Image

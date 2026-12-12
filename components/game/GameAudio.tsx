@@ -2,6 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AUDIO_STORAGE_KEY, CUES, DEFAULT_AUDIO, MUSIC, parseAudioPreferences, type AudioCue, type AudioPreferences, type Soundscape } from "@/lib/game/audio-config";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import InkIcon from "./InkIcon";
 import { GameAudioEngine } from "@/lib/game/audio-engine";
 
 type Scene = Soundscape & { id: string; priority: number };
@@ -73,18 +76,41 @@ export function GameAudioProvider({children}:{children:ReactNode}) {
   return <AudioContext.Provider value={{prefs,active,busy,notice,scene,toggle,update,register,play}}>{children}</AudioContext.Provider>;
 }
 
-export function AudioToggle(){
+export function AudioToggle({compact=false}:{compact?:boolean}){
   const {prefs,active,busy,toggle}=useGameAudio();
-  return <button type="button" data-audio-control aria-pressed={active&&prefs.enabled} onClick={toggle} disabled={busy}>{busy?"正在开启…":active&&prefs.enabled?"声音：开":prefs.enabled?"恢复声音":"开启声音"}</button>;
+  const label=busy?"正在开启…":active&&prefs.enabled?"声音：开":prefs.enabled?"恢复声音":"开启声音";
+  return <button type="button" title={label} aria-label={label} data-audio-control aria-pressed={active&&prefs.enabled} onClick={toggle} disabled={busy}><InkIcon name={active&&prefs.enabled?"sound":"mute"} size={19}/>{!compact&&label}</button>;
 }
 
 export function GameAudioPanel(){
   const {prefs,active,notice,scene,update}=useGameAudio();
   const [expanded,setExpanded]=useState(false);
-  return <section className="game-audio-panel" data-audio-control data-mood={scene.mood} aria-label="游戏声音设置">
-    <div className="game-audio-row"><span className="game-audio-title">{active&&prefs.music?MUSIC[scene.mood].label:"山海有声"}</span><div className="game-audio-buttons"><AudioToggle/><button aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>声音设置</button></div></div>
+  const path=usePathname();
+  const panel=useRef<HTMLElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    if(!expanded) return;
+    function dismiss(e:PointerEvent) {
+      if(!panel.current?.contains(e.target as Node)) setExpanded(false);
+    }
+    function escape(e:KeyboardEvent) {
+      if(e.key==="Escape"){setExpanded(false);trigger.current?.focus();}
+    }
+    document.addEventListener("pointerdown",dismiss);
+    document.addEventListener("keydown",escape);
+    return ()=>{document.removeEventListener("pointerdown",dismiss);document.removeEventListener("keydown",escape);};
+  },[expanded]);
+  return <section className="game-audio-panel" ref={panel} data-audio-control data-mood={scene.mood} aria-label="游戏声音设置">
+    <div className="game-audio-row">
+      {path!=="/game"&&<Link href="/game" aria-label="返回主菜单"><InkIcon name="home" size={18}/><span>主菜单</span></Link>}
+      <div className="game-audio-buttons">
+        <AudioToggle compact/>
+        <button ref={trigger} aria-expanded={expanded} aria-label="声音设置" title="声音设置" onClick={()=>setExpanded(!expanded)}><InkIcon name="settings" size={20}/></button>
+      </div>
+    </div>
     {notice&&<p role="status">{notice}</p>}
     {expanded&&<div className="game-audio-settings">
+      <div className="audio-heading">{active&&prefs.music?MUSIC[scene.mood].label:"声音设置"}<button aria-label="收起声音设置" onClick={()=>setExpanded(false)}><InkIcon name="close" size={16}/></button></div>
       <label><input type="checkbox" checked={prefs.music} onChange={event=>update({music:event.target.checked})}/>背景音乐</label>
       <label><input type="checkbox" checked={prefs.effects} onChange={event=>update({effects:event.target.checked})}/>场景音效</label>
       <label className="game-audio-volume">音量<input aria-label="游戏音量" type="range" min="0" max="100" value={Math.round(prefs.volume*100)} onChange={event=>update({volume:Number(event.target.value)/100})}/><span>{Math.round(prefs.volume*100)}%</span></label>
