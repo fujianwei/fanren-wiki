@@ -50,6 +50,8 @@ npm run lint
 npm run build
 ```
 
+更新生活重心或命运线首幕原画后，运行 `node scripts/build-previews.mjs`，将 public/game/previews 下生成的 WebP 一起提交。该脚本使用项目依赖中的 sharp。
+
 ## 技术结构
 
 - `lib/game/reducer.ts`：主状态机

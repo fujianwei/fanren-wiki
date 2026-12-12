@@ -46,7 +46,7 @@ export default function StageFocusPanel({ state, onSelect, onAdvance }: Props) {
               <div className="focus-grid">
                 {FOCUSES.map(focus => (
                   <button key={focus.id} disabled={leaving} aria-pressed={focus.id === state.stageFocus}
-                    style={{"--tint": focus.color, "--art": "url(" + getFocusScene(focus.id).src + ")"} as CSSProperties}
+                    style={{"--tint": focus.color, "--art": "url(/game/previews/focus/" + focus.id + ".webp)"} as CSSProperties}
                     onClick={() => { onSelect(focus.id); goTo("confirm"); }}>
                     <strong><span>{focus.icon}</span>{focus.name}</strong>
                     <span>{focus.short}</span>

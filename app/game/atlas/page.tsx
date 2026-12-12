@@ -61,7 +61,7 @@ export default function FateAtlasPage() {
             const color = entry?.resolved ? "#6fedb5" : entry?.broken ? "#ef6b62" : seen ? "#d4a843" : "#8fa99a";
             return (
               <article data-seen={seen} key={thread.id} className="min-h-[150px] rounded-2xl px-4 py-4" style={{ backgroundColor: seen ? "#101915" : "#0b130f", border: `1px solid ${seen ? `${color}33` : "#1d2e26"}` }}>
-                <div className="atlas-art" style={{backgroundImage:"url(/game/scenes/fate/"+thread.id+"-1.webp)"}}/>
+                <div className="atlas-art" style={{backgroundImage:"url(/game/previews/fate/"+thread.id+"-1.webp)"}}/>
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className="text-[11px] tracking-[.14em]" style={{ color }}>{status}</span>
                   {seen && <span className="text-[11px]" style={{ color: "#8da998" }}>第 {entry.lastLife} 世</span>}
