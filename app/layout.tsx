@@ -1,9 +1,10 @@
+import { GAME_TITLE } from "@/lib/game/brand";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./journey.css";
 
 export const metadata: Metadata = {
-  title: "凡人修仙传·人界篇 | 修仙人生模拟",
+  title: GAME_TITLE + " · 修仙人生模拟",
   description: "一场从灵根、命格与选择开始的修仙人生模拟。灵根只决定起点，不决定你能走到哪里。",
 };
 

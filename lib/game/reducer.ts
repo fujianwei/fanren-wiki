@@ -227,7 +227,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case "ADVANCE_STAGE": {
       if (state.phase !== "playing" || !state.stageFocus || state.pendingEvent) return state;
-      const { state: advanced } = advanceStage(state);
+      const { state: advanced } = advanceStage(state, action.pace);
       const nextState = advanced.phase === "ended"
         ? { ...advanced, endingSummary: buildEndingSummary(advanced) }
         : advanced;

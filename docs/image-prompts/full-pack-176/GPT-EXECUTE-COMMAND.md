@@ -3,7 +3,7 @@
 > 直接把下面代码块中的整段内容发给支持读取网页的 GPT。它会先从 GitHub 读取任务契约，再开始阶段 0。
 
 ```text
-你现在负责《凡人修仙模拟器》的 176 张正式像素美术生产。请先完整读取并严格执行以下 GitHub 文件，不要凭记忆猜测任务：
+你现在负责《一炷浮生》的 176 张正式像素美术生产。请先完整读取并严格执行以下 GitHub 文件，不要凭记忆猜测任务：
 
 1. 总任务书：
 https://raw.githubusercontent.com/fujianwei/fanren-wiki/main/docs/image-prompts/full-pack-176/GPT-MASTER-PROMPT.md

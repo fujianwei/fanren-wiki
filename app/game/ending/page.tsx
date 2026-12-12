@@ -1,5 +1,6 @@
 "use client";
 
+import { GAME_TITLE } from "@/lib/game/brand";
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -225,14 +226,14 @@ function EndingContent() {
               </button>
               <button
                 onClick={async () => {
-                  const text = `《凡人修仙传·修仙人生》
+                  const text = `《${GAME_TITLE}》
 ${summary.title} · ${state.age}岁
 ${summary.epitaph}
 ${summary.lifeOathTitle ? `命誓：${summary.lifeOathTitle}（${summary.lifeOathStatus === "fulfilled" ? "得偿" : "未竟"}）` : ""}
 同命重开：${window.location.origin}/game?daily=${daily.dateKey}`;
                   try {
                     const canShare = "share" in navigator && typeof navigator.share === "function";
-                    if (canShare) await navigator.share({ title: "我这一世的修仙结局", text, url: `${window.location.origin}/game?daily=${daily.dateKey}` });
+                    if (canShare) await navigator.share({ title: GAME_TITLE + " · 此生结局", text, url: `${window.location.origin}/game?daily=${daily.dateKey}` });
                     else await navigator.clipboard.writeText(text);
                     setShareState(canShare ? "已打开分享" : "分享文案已复制");
                   } catch {

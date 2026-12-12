@@ -1,5 +1,5 @@
 import { pickStageEvent } from "@/lib/game/event-pool";
-import { getStageYears, FOCUSES } from "@/lib/game/lifecycle";
+import { getStageYears, FOCUSES, stageOutlook } from "@/lib/game/lifecycle";
 import { buildEndingSummary, evaluateProphecy, computeTextureAxes, pickLifeThreads, pickProphecy } from "@/lib/game/narrative";
 import { createInitialState, gameReducer } from "@/lib/game/reducer";
 import { runBalanceSimulation } from "@/lib/game/simulation";
@@ -161,6 +161,39 @@ describe("cross-life mirror", () => {
       const state = createInitialState(ROOT, 50, undefined, seed);
       const names = Object.values(state.relations).map((relation) => relation.name);
       expect(new Set(names).size).toBe(4);
+    }
+  });
+});
+
+describe("行事节奏", () => {
+  const state = { ...fresh(), stageFocus: "roam" as const, runSeed: 482 };
+  it("preserves the original default for saved runs", () => {
+    expect(gameReducer(state, { type: "ADVANCE_STAGE" })).toEqual(
+      gameReducer(state, { type: "ADVANCE_STAGE", pace: "steady" }));
+  });
+  it("trades gains for risk without changing time or fate", () => {
+    const plans = (["careful", "steady", "bold"] as const).map(pace => stageOutlook(state, "roam", pace));
+    expect(plans[0].riskChance).toBeCloseTo(plans[1].riskChance * .4);
+    expect(plans[2].riskChance).toBeCloseTo(plans[1].riskChance + .12);
+    expect(plans[0].stonesAt(.5)).toBeLessThan(plans[1].stonesAt(.5));
+    expect(plans[2].xpAt(.5)).toBeGreaterThan(plans[1].xpAt(.5));
+    expect(new Set(plans.map(p => p.nextFate)).size).toBe(1);
+  });
+  it.each(["careful","steady","bold"] as const)("keeps %s gains inside their preview for all focuses", pace => {
+    for (const focus of FOCUSES) {
+      for (const xp of [0, 98, 100]) {
+        const start = { ...state, stageFocus: focus.id, xp };
+        const plan = stageOutlook(start, focus.id, pace);
+        const next = gameReducer(start, { type: "ADVANCE_STAGE", pace });
+        expect(next.age).toBe(17);
+        expect(next.xp - xp).toBeGreaterThanOrEqual(plan.xpAt(0));
+        expect(next.xp - xp).toBeLessThanOrEqual(plan.xpAt(1));
+        expect(next.lingshi - start.lingshi).toBeGreaterThanOrEqual(plan.stonesAt(0));
+        expect(next.lingshi - start.lingshi).toBeLessThanOrEqual(plan.stonesAt(1));
+        expect(next.lastSettlement?.pace).toBe(pace);
+        expect(next.lastSettlement?.gains).toMatchObject({ xp: next.xp-xp, stones: next.lingshi-start.lingshi, fate: next.fate-start.fate });
+        expect(next).toEqual(gameReducer(start, { type: "ADVANCE_STAGE", pace }));
+      }
     }
   });
 });

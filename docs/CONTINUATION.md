@@ -12,6 +12,8 @@
 - 腾讯云使用仓库 `deploy/publish.sh` 按应用 commit 发布；GitHub `main` 上的 CI 验证不等于腾讯云部署。以正式站 `/version.json` 和开发日志的发布回执为准。
 - 新增音频设计见 [AUDIO_DESIGN.md](AUDIO_DESIGN.md)：6 首配乐、15 个音效、166 条逐场景映射；素材与许可证全部随仓库保存。当前验证/发布状态见开发记录，勿根据聊天记忆推断。
 
+《一炷浮生》在 lib/game/brand.ts 统一维护游戏名称。确认阶段以 stageOutlook 计算预览和实际结算，ADVANCE_STAGE 缺少 pace 时沿用如常。更换标题请同时检查加载页、主菜单、页面标题、分享和本地字体覆盖。
+
 首页直接进入 /game。GameTitle 负责继续、另启、今日同命和图鉴入口。/game/play 沿用原有进度，v3 存档的 pendingEvent 表示尚未选择的遭遇，旧档由 restoreLegacyEvent 尝试从时间线恢复。调整事件流时请回归测试离开图鉴、返回菜单与刷新，确保年龄、事件和回合数不重复推进。
 
 当前玩法为阶段制修仙人生模拟。

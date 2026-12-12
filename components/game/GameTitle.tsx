@@ -1,5 +1,6 @@
 "use client";
 
+import { GAME_TITLE } from "@/lib/game/brand";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -53,8 +54,13 @@ export default function GameTitle({onComplete,dailyKey}: GateProps) {
       <div className="fireflies" aria-hidden="true">{Array.from({length:23},(_,i)=><i key={i} style={{left:(i*37%100)+"%",top:(38+i*13%61)+"%",animationDelay:-i*1.39+"s"}}/>)}</div>
     </div>
     <div className="title-mark">
-      <h1>凡人修仙传<span aria-hidden="true">人界篇</span></h1>
-      <p>一念入道　百世问仙</p>
+      <h1>{GAME_TITLE}<span aria-hidden="true">问道</span></h1>
+      <p>山 河 几 度 春 秋</p>
+      <svg className="incense-mark" viewBox="0 0 160 56" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
+        <path d="M6 46h53m42 0h53M63 43h34l-8 7H71zM75 53h10M80 43V26"/>
+        <path className="wisp" d="M80 22C93 12 64 14 83 2"/>
+        <circle cx="80" cy="25" r="1.9" fill="#ffb367" stroke="none"/>
+      </svg>
     </div>
     <div className="title-actions">
       {resume?<Link className="imperial" href="/game/play">继续此生</Link>:<button className="imperial" onClick={draw}>开启新生</button>}

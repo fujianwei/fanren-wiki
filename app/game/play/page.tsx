@@ -508,20 +508,11 @@ export default function GamePlayPage() {
             ) : (
               <div className="space-y-3">
                 {state.lastSettlement && (
-                  <section className="settlement flex flex-col gap-2 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundColor: "rgba(13,23,18,.90)", border: "1px solid #273c31", backdropFilter: "blur(14px)" }}>
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-8 w-8 flex-shrink-0 place-items-center rounded-lg font-serif text-[13px]" style={{ color: state.lastSettlement.breakthroughReady ? "#d4a843" : "#6fedb5", backgroundColor: "#111d17", border: "1px solid #2b4236" }}>
-                        {state.lastSettlement.breakthroughReady ? "破" : "岁"}
-                      </span>
-                      <div>
-                        <div className="font-serif text-sm font-bold" style={{ color: state.lastSettlement.breakthroughReady ? "#e8c86a" : "#d8e6df" }}>{state.lastSettlement.headline}</div>
-                        <div className="mt-0.5 text-[11px]" style={{ color: "#9db8ae" }}>{state.lastSettlement.fromAge}–{state.lastSettlement.toAge}岁 · {state.lastSettlement.lines.join(" · ")}</div>
-                      </div>
-                    </div>
-                    {state.lastSettlement.breakthroughReady && <span className="rounded-full px-2.5 py-1 text-[11px]" style={{ color: "#d4a843", backgroundColor: "#1a160b", border: "1px solid #d4a84333" }}>修为已至巅峰</span>}
-                  </section>
+                  <details className="year-trace">
+                    <summary><span>{state.lastSettlement.fromAge}–{state.lastSettlement.toAge} 岁</span><span>{state.lastSettlement.headline}</span><span>回顾</span></summary>
+                    <div>{state.lastSettlement.lines.map(line => <p key={line}>{line}</p>)}</div>
+                  </details>
                 )}
-                <StageFocusPanel key={state.stage} state={state} onSelect={(focusId) => dispatch({ type: "SET_STAGE_FOCUS", focusId })} onAdvance={() => dispatch({ type: "ADVANCE_STAGE" })} />
                 {state.xp >= 90 && (
                   <button
                     onClick={() => state.realmSlug === "huashen" ? handleAscend() : dispatch({ type: "ATTEMPT_BREAKTHROUGH" })}
@@ -531,6 +522,7 @@ export default function GamePlayPage() {
                     {state.realmSlug === "huashen" ? "✦ 飞升灵界" : `冲关 · ${NEXT_REALM_NAMES[state.realmSlug]}`}
                   </button>
                 )}
+                <StageFocusPanel key={state.stage} state={state} onSelect={(focusId) => dispatch({ type: "SET_STAGE_FOCUS", focusId })} onAdvance={(pace) => dispatch({ type: "ADVANCE_STAGE", pace })} />
               </div>
             )}
           </div>

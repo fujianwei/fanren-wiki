@@ -3,6 +3,7 @@ export type RealmSlug = "lianqi" | "zhuji" | "jiedan" | "yuanying" | "huashen";
 export type SectPath = "zhengdao" | "modao" | "sanxiu";
 type InjuryLevel = "none" | "light" | "heavy" | "dying";
 export type HeartIntent = "longevity" | "revenge" | "guard" | "freedom";
+export type StagePace = "careful" | "steady" | "bold";
 export type FocusId = "cultivate" | "roam" | "craft" | "sect" | "bond" | "heal";
 export type RelationKind = "master" | "peer" | "rival" | "kin" | "companion" | "disciple";
 export type ProphecyVerdict = "fulfilled" | "defied" | "unanswered";
@@ -176,6 +177,8 @@ export interface TimelineEntry {
 }
 
 export interface StageSettlement {
+  pace?: StagePace;
+  gains?: { xp: number; stones: number; fate: number; hazard: boolean };
   stage: number;
   fromAge: number;
   toAge: number;
@@ -365,7 +368,7 @@ export type GameAction =
   | { type: "SET_HEART_INTENT"; intent: HeartIntent }
   | { type: "SET_LIFE_OATH"; oathId: string | null }
   | { type: "SET_STAGE_FOCUS"; focusId: FocusId }
-  | { type: "ADVANCE_STAGE" }
+  | { type: "ADVANCE_STAGE"; pace?: StagePace }
   | { type: "ADD_TIMELINE"; entry: Omit<TimelineEntry, "id" | "stage" | "age"> & { id?: string; stage?: number; age?: number } }
   | { type: "UPDATE_RELATION"; kind: RelationKind; affinity?: number; trust?: number; status?: RelationState["status"]; memory?: string; tag?: string }
   | { type: "SET_FLAG"; key: string; value: boolean | number | string }

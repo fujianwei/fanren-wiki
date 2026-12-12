@@ -1,6 +1,6 @@
 # 1in8b 正式网站 20 局 vs fanren-wiki 玩法对比矩阵
 
-> 对比对象：`https://1in8b.life` 正式网站 20 局样本；本地 `fanren-wiki` 凡人修仙模拟器。
+> 对比对象：`https://1in8b.life` 正式网站 20 局样本；本地 `fanren-wiki` 一炷浮生。
 >
 > 历史基线：本轮代码改造前，`fanren-wiki` 只有灵根抽取、境界成长、单次事件、闭关、战斗、灵市和简单结局。`types/game.ts` 已定义叙事轴、命运线、选择记忆和结局总结类型，但 `GameProvider` 未初始化这些字段，`fate-threads.json` 未进入运行时。
 >

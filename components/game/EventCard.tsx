@@ -1,5 +1,6 @@
 "use client";
 
+import { PACES, getFocusConfig } from "@/lib/game/lifecycle";
 import Image from "next/image";
 import type { GameEvent, EventOption } from "@/types/game";
 import { getActionArt, getSceneForEvent } from "@/lib/game/scene-art";
@@ -15,6 +16,7 @@ interface Props {
 export default function EventCard({ event, onChoose }: Props) {
   const { state } = useGame();
   const { inventory, lingshi } = state;
+  const last = state.lastSettlement;
   const scene = getSceneForEvent(event, state.realmSlug);
 
   function canAfford(option: EventOption): boolean {
@@ -72,6 +74,16 @@ export default function EventCard({ event, onChoose }: Props) {
           <p className="max-w-3xl text-[15px] leading-7 md:text-sm" style={{ color: "rgba(224,235,229,.84)", textShadow: "0 1px 12px rgba(0,0,0,.72)" }}>{event.description}</p>
         </div>
       </PixelScene>
+      {last?.gains && (
+        <details className="year-trace">
+          <summary>
+            <span>{getFocusConfig(last.focusId).name} · {PACES[last.pace ?? "steady"].label}</span>
+            <span>修为 +{last.gains.xp}%　灵石 +{last.gains.stones}</span>
+            <span>{last.gains.hazard ? "遇险" : "回顾"}</span>
+          </summary>
+          <div>{last.lines.map(line => <p key={line}>{line}</p>)}</div>
+        </details>
+      )}
 
       <div className="px-4 py-4 md:px-6 md:py-5">
         <div className="mb-3 flex items-center justify-between">

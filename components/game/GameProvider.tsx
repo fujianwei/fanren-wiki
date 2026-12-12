@@ -1,5 +1,6 @@
 "use client";
 
+import { GAME_TITLE } from "@/lib/game/brand";
 import React, { createContext, useContext, useEffect, useReducer, useRef, useState } from "react";
 import { createInitialState, EMPTY_META, gameReducer, META_SCHEMA_VERSION } from "@/lib/game/reducer";
 import type { GameAction, GameState, MetaState } from "@/types/game";
@@ -89,7 +90,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <GameContext.Provider value={{ state, dispatch }}>
-      {hydrated ? children : <div className="game-loading" role="status"><span>凡人修仙传</span></div>}
+      {hydrated ? children : <div className="game-loading" role="status"><span>{GAME_TITLE}</span></div>}
     </GameContext.Provider>
   );
 }

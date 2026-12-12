@@ -8,6 +8,7 @@ import type {
   FocusId,
   GameState,
   StageSettlement,
+  StagePace,
   TimelineEntry,
 } from "@/types/game";
 
@@ -53,6 +54,33 @@ function makeTimeline(
   };
 }
 
+export const PACES = {
+  careful: { label: "留力", yield: 0.8, note: "修为与灵石少两成，受伤风险降低六成。" },
+  steady: { label: "如常", yield: 1, note: "顺其自然，按平日的步调行事。" },
+  bold: { label: "倾力", yield: 1.2, note: "修为与灵石多两成，受伤风险上升。" },
+} satisfies Record<StagePace, {label: string; yield: number; note: string}>;
+
+// The preview evaluates the bounds only. It never reads the run's random stream.
+export function stageOutlook(state: GameState, focusId: FocusId, pace: StagePace) {
+  const focus = getFocusConfig(focusId);
+  const years = getStageYears(state.realmSlug);
+  const style = PACES[pace];
+  const injuryMultiplier = state.injury === "heavy" ? 0.5 : state.injury === "light" ? 0.8 : state.injury === "dying" ? 0.15 : 1;
+  const retreatBonus = focusId === "cultivate" ? getRetreatXpBonus(state.inventory) : 0;
+  const sectXpMult = state.sectPath === "modao" ? 1.5 : 1;
+  const xpAt = (roll: number) => {
+    const variation = 0.88 + roll * 0.24;
+    const baseXp = Math.max(2, Math.round(9 * focus.xpMult * state.spiritRoot.cultivationMult * injuryMultiplier * variation * sectXpMult * (1 + retreatBonus) * style.yield));
+    return calcXpGain(baseXp, 1, state.xp);
+  };
+  const sectStoneMult = state.sectPath === "zhengdao" ? 1.2 : 1;
+  const stonesAt = (roll: number) => Math.round(years * 8 * focus.stoneMult * sectStoneMult * (0.8 + roll * 0.45) * style.yield);
+  const nextFate = Math.max(0, Math.min(100, state.fate + focus.fateDelta));
+  const baseRisk = focus.risk * (1.2 - nextFate / 240) + (state.injury === "heavy" ? 0.08 : 0);
+  const riskChance = pace === "careful" ? baseRisk * 0.4 : pace === "bold" ? baseRisk + 0.12 : baseRisk;
+  return { xpAt, stonesAt, nextFate, riskChance };
+}
+
 interface StageAdvanceResult {
   state: GameState;
   settlement: StageSettlement;
@@ -62,7 +90,7 @@ interface StageAdvanceResult {
  * Advances one life stage. This function is pure except for deterministic
  * random streams derived from runSeed + stage.
  */
-export function advanceStage(state: GameState): StageAdvanceResult {
+export function advanceStage(state: GameState, pace: StagePace = "steady"): StageAdvanceResult {
   const focusId = state.stageFocus ?? "cultivate";
   const focus = getFocusConfig(focusId);
   const years = getStageYears(state.realmSlug);
@@ -70,17 +98,10 @@ export function advanceStage(state: GameState): StageAdvanceResult {
   const fromAge = state.age;
   const toAge = state.age + years;
   const remaining = Math.max(0, state.lifespan - years);
-  const injuryMultiplier = state.injury === "heavy" ? 0.5 : state.injury === "light" ? 0.8 : state.injury === "dying" ? 0.15 : 1;
-  const variation = 0.88 + random() * 0.24;
-  const retreatBonus = focusId === "cultivate" ? getRetreatXpBonus(state.inventory) : 0;
-  const sectXpMult = state.sectPath === "modao" ? 1.5 : 1;
-  const baseXp = Math.max(2, Math.round(9 * focus.xpMult * state.spiritRoot.cultivationMult * injuryMultiplier * variation * sectXpMult * (1 + retreatBonus)));
-  const gainedXp = calcXpGain(baseXp, 1, state.xp);
-  const nextXp = Math.min(100, state.xp + gainedXp);
-  const sectStoneMult = state.sectPath === "zhengdao" ? 1.2 : 1;
-  const lingshiGain = Math.round(years * 8 * focus.stoneMult * sectStoneMult * (0.8 + random() * 0.45));
-  const nextFate = Math.max(0, Math.min(100, state.fate + focus.fateDelta));
-  const riskChance = focus.risk * (1.2 - nextFate / 240) + (state.injury === "heavy" ? 0.08 : 0);
+  const { xpAt, stonesAt, nextFate, riskChance } = stageOutlook(state, focusId, pace);
+  const gainedXp = xpAt(random());
+  const nextXp = state.xp + gainedXp;
+  const lingshiGain = stonesAt(random());
   const riskTriggered = random() < riskChance;
 
   let injury = state.injury;
@@ -90,6 +111,7 @@ export function advanceStage(state: GameState): StageAdvanceResult {
   } else if (focusId === "heal") {
     injury = "none";
   }
+  const healed = injury !== state.injury;
   if (riskTriggered) {
     injury = injury === "none" ? "light" : injury === "light" ? "heavy" : "dying";
   }
@@ -101,11 +123,11 @@ export function advanceStage(state: GameState): StageAdvanceResult {
     `天命 ${state.fate} → ${nextFate}`,
   ];
   if (riskTriggered) lines.push("此段岁月暗藏波折，你留下了伤势。");
-  if (focus.heal > 0 && injury !== state.injury) lines.push("旧伤得到缓解。");
+  if (healed && !riskTriggered) lines.push("旧伤得到缓解。");
 
   const timeline: TimelineEntry[] = [
     ...state.timeline,
-    makeTimeline(state, "focus", `${fromAge}–${toAge}岁 · ${focus.name}`, focus.description, "mist"),
+    makeTimeline(state, "focus", `${fromAge}–${toAge}岁 · ${focus.name} · ${PACES[pace].label}`, focus.description, "mist"),
   ];
   if (riskTriggered) {
     timeline.push(makeTimeline(state, "life", "岁月有劫", "这一段没有白过，但也不是没有代价。", "red"));
@@ -137,6 +159,8 @@ export function advanceStage(state: GameState): StageAdvanceResult {
   };
 
   const settlement: StageSettlement = {
+    pace,
+    gains: { xp: gainedXp, stones: lingshiGain, fate: nextFate - state.fate, hazard: riskTriggered },
     stage: state.stage + 1,
     fromAge,
     toAge,
