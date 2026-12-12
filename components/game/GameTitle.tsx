@@ -55,7 +55,7 @@ export default function GameTitle({onComplete,dailyKey}: GateProps) {
     </div>
     <div className="title-mark">
       <h1>{GAME_TITLE}<span aria-hidden="true">问道</span></h1>
-      <p>山 河 几 度 春 秋</p>
+      <p><span>山河几度春秋</span></p>
       <svg className="incense-mark" viewBox="0 0 160 56" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
         <path d="M6 46h53m42 0h53M63 43h34l-8 7H71zM75 53h10M80 43V26"/>
         <path className="wisp" d="M80 22C93 12 64 14 83 2"/>

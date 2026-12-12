@@ -36,9 +36,36 @@
 .vista::after {content:"";background:linear-gradient(180deg,#08131b22,transparent 35%,transparent 52%,#0614196b 69%,#061116ea 96%),radial-gradient(ellipse at 70% 32%,#fff2cd55,transparent 34%)}
 .title-mark,.title-actions {position:relative;justify-self:center;left:calc(var(--center) - 50%);text-align:center;animation:guided-arrive .8s ease-out}
 .title-mark {align-self:center;color:#13282c;text-shadow:0 1px 10px #fff4cdad,0 0 36px #fff2d6;margin-top:5vh;pointer-events:none}
-.title-mark h1 {display:flex;align-items:center;justify-content:center;font:clamp(64px,7vw,136px)/1.24 var(--brush);letter-spacing:.065em;white-space:nowrap;transform:rotate(-3deg)}
-.title-mark h1 span {writing-mode:vertical-rl;font:normal .2em/1.15 var(--brush);padding:.28em .12em;color:#fff0cb;letter-spacing:.12em;background:#a33929;border:2px solid #a33929;box-shadow:inset 0 0 0 1px #fce6bfbb;border-radius:3px;text-shadow:none;transform:rotate(6deg);margin-left:.3em}
-.title-mark p {display:flex;align-items:center;justify-content:center;gap:16px;font:clamp(16px,1.5vw,26px)/1.8 var(--font-serif);letter-spacing:.14em;font-weight:bold;margin-top:14px}
+/* Keep the four title glyphs on the same axis as the controls. The seal sits outside the line. */
+.title-mark h1 {
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:max-content;
+  margin-inline:auto;
+  font:clamp(64px,7vw,136px)/1.24 var(--brush);
+  letter-spacing:.065em;
+  padding-inline-start:.065em;
+  white-space:nowrap;
+}
+.title-mark h1 span {
+  position:absolute;
+  left:100%;
+  margin-left:.22em;
+  writing-mode:vertical-rl;
+  text-orientation:upright;
+  font:normal .24em/1 var(--brush);
+  letter-spacing:normal;
+  padding:.34em .21em;
+  color:#fff0cb;
+  background:#a33929;
+  border:2px solid #a33929;
+  box-shadow:inset 0 0 0 1px #fce6bfbb;
+  border-radius:3px;
+  text-shadow:none;
+}
+.title-mark p {display:flex;align-items:center;justify-content:center;gap:16px;font:clamp(16px,1.5vw,26px)/1.8 var(--font-serif);font-weight:bold;margin-top:14px}
+.title-mark p span {letter-spacing:.5em;padding-inline-start:.5em;white-space:nowrap}
 .title-mark p::before,.title-mark p::after {content:"";height:1px;background:currentColor;width:12%;opacity:.6}
 [data-vista="1"] .title-mark,[data-vista="2"] .title-mark {color:#fff3cc;text-shadow:0 2px 8px #102135,0 1px 24px #13223b}
 [data-vista="1"] .vista::after,[data-vista="2"] .vista::after {background:linear-gradient(180deg,#0815304a,transparent 55%,#08151af5 99%),radial-gradient(ellipse at 70% 32%,#0f233874,transparent 36%)}
@@ -260,7 +287,6 @@ body:has(.art-viewer[open]) {overflow:hidden}
 .wisp {animation:smoke 4s ease-in-out infinite alternate;transform-origin:80px 22px}
 @keyframes smoke {from{transform:skewX(-12deg);opacity:.4}to{transform:skewX(16deg);opacity:.9}}
 @media(max-height:660px){.incense-mark{display:none}}
-.title-mark h1 span {font-size:.24em}
 .chapters .guided-progress {gap:16px;color:#d8c799;font-variant-numeric:tabular-nums}
 .age-stick {height:2px;background:#453e30;flex:1;max-width:440px}
 .age-stick i {display:block;height:100%;position:relative;background:linear-gradient(90deg,#675d4a,#e6bd81);animation:incense 1s ease-out;transform-origin:left}
@@ -290,7 +316,7 @@ body:has(.art-viewer[open]) {overflow:hidden}
   .year-trace summary {padding-inline:10px}
   .tradeoff {font-size:13px}
   .chapters .guided-progress {gap:12px}
-  .title-mark p {letter-spacing:.08em}
+  .title-mark p span {letter-spacing:.38em;padding-inline-start:.38em}
   .chapters .guided-body:has(.pace-panel) {gap:9px}
 }
 @media(max-width:360px){.outlook dd {font-size:13px}.year-trace {font-size:11px}.pace-note {font-size:12px}}
