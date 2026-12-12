@@ -1,0 +1,69 @@
+{
+  "commit": "db8137bf343c3f74fdf6c54c5f4cf3c303013353",
+  "date": "2026-12-12",
+  "browser": "Headless Chrome",
+  "base": "https://fanrenxx.top",
+  "report": [
+    {
+      "width": 320,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "legacyEventResume": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "legacyEventResume": true,
+      "reducedMotion": false
+    },
+    {
+      "width": 1440,
+      "passed": true,
+      "musicElements": 2,
+      "defaultMuted": true,
+      "battleContexts": [
+        "beast",
+        "rival"
+      ],
+      "volumePersisted": true,
+      "visibilitySignal": true,
+      "sceneChanges": true,
+      "fiveYearSave": true,
+      "legacyEventResume": true,
+      "reducedMotion": false
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    320,
+    390,
+    844,
+    1440
+  ],
+  "verifiedPreviewsPerLayout": 24,
+  "atlasFilters": [
+    "已见",
+    "未见"
+  ],
+  "network": "Intermittent ERR_CONNECTION_RESET at initial navigation. Successful checks required retries with normal TLS verification. The errors array records page errors and HTTP audio errors during completed runs."
+}

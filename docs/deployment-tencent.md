@@ -1,6 +1,13 @@
 # 腾讯云部署记录
 
-## 当前正式版本（2026-11-08）
+## 当前正式版本（2026-12-12）
+
+- 腾讯云于北京时间 17 时 28 分切换到 `/opt/fanren/releases/db8137bf343c3f74fdf6c54c5f4cf3c303013353`。首页直达游戏，保留原域名、进度和图鉴。
+- GitHub [自动检查](https://github.com/fujianwei/fanren-wiki/actions/runs/48957792183) 成功。公网 /version.json 与部署日志一致，fanren 和 nginx 为 active，检查时 NRestarts 为 0。
+- 可回滚至 `/opt/fanren/releases/23c37a828b076dd04ba30f61a564d55cbedaafe4`，该版本已包含界面重构。重构前版本为 83680868。
+- 本机访问正式域名期间部分新连接出现 TLS 重置，浏览器重试后能验证版本。未跳过证书验证。详情见开发记录。
+
+## 历史版本（2026-11-08）
 
 - 应用 commit：`83680868b41064fda567a12523ac5fb998d8d7a0`，由 GitHub 已提交源码经仓库发布脚本部署。
 - 当前发布目录：`/opt/fanren/releases/83680868b41064fda567a12523ac5fb998d8d7a0`；构建目录使用同一 SHA。
@@ -14,7 +21,7 @@
 - 游戏：https://fanrenxx.top/game
 - 首页：https://fanrenxx.top/
 - 服务器：101.34.235.5，OpenCloudOS 9.4，x86_64，约 2 GB 内存。
-- Node.js 22.23.1、Next.js 16.4.3、Nginx 1.29.8。
+- Node.js 22.23.1、Next.js 16.4.6、Nginx 1.29.8。
 - Nginx 接收公网 HTTPS，转发到仅监听 `127.0.0.1:3000` 的 Next.js standalone 服务。
 - HTTP 和 www 地址统一跳转至 `https://fanrenxx.top`，避免不同来源产生分散存档。
 - 不依赖 Vercel，不使用 Docker。176 个图片资源随项目部署，不依赖外部图片服务。

@@ -2,6 +2,15 @@
 
 每次提交必须同时修改本文；记录验证事实，不把计划、推送与部署混为一谈。应用发布后追加回执，写明运行的应用 commit。纯文档回执 commit 可以晚于线上应用 commit。
 
+## 2026-12-12 — 游戏重构正式发布回执
+
+- 最终应用 db8137bf343c3f74fdf6c54c5f4cf3c303013353 已推送到 main。[GitHub 自动检查](https://github.com/fujianwei/fanren-wiki/actions/runs/48957792183) 通过，包含开发记录、82 项测试、ESLint 和生产构建。
+- 北京时间 17 时 28 分腾讯云切换到同一提交，正式站 /version.json 核对一致。fanren 和 nginx 均 active，检查时 NRestarts 为 0。上版 23c37a828b076dd04ba30f61a564d55cbedaafe4 的 server.js 已确认保留。
+- 正式站 Chrome 在 320、390、844、1440 宽度逐一验证首页、开局、推演、事件、图鉴与筛选。各尺寸均收到全部 24 张预览，测试页面未出现横向溢出。
+- 320、390、1440 宽复测声音开关、音乐切换、兽战、斗法、五年推演、往返菜单和图鉴、旧档恢复。完成的测试未记录页面异常或音频 HTTP 错误。[验收摘要](verification/ui-2026-12-12.json)
+- 已知限制为部分初次导航发生 ERR_CONNECTION_RESET。本机浏览器在开启证书校验的情况下重试后通过。服务器内 HTTPS 返回正常，重置原因尚未确定。测试采用模拟视口，未覆盖实机和所有运营商。进度仍存于浏览器。
+- 本次仅补发记录和交接文档，正式站继续运行上述应用版本。
+
 ## 2026-12-12 — 首次发布验收与小屏预览优化
 
 - 应用 23c37a828b076dd04ba30f61a564d55cbedaafe4 已推送，[GitHub 自动检查通过](https://github.com/fujianwei/fanren-wiki/actions/runs/48957164521)。腾讯云 17 时 21 分切换，保留 83680868 版本，公网 version.json 与应用一致。fanren 和 nginx 均 active，NRestarts 为 0。
